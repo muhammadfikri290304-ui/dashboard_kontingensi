@@ -10,24 +10,12 @@ return new class extends Migration
     {
         Schema::create('peta_rawans', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('ancaman_id')
-                ->constrained('ancamans')
-                ->onDelete('cascade');
-
+            $table->foreignId('ancaman_id')->constrained('ancamans')->cascadeOnDelete();
             $table->string('nama_lokasi');
-
             $table->decimal('latitude', 10, 8);
             $table->decimal('longitude', 11, 8);
-
-            $table->enum('level_risiko', [
-                'rendah',
-                'sedang',
-                'tinggi'
-            ]);
-
+            $table->enum('level_risiko', ['rendah', 'sedang', 'tinggi']);
             $table->string('warna_marker')->nullable();
-
             $table->timestamps();
         });
     }

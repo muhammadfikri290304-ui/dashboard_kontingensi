@@ -10,15 +10,10 @@ return new class extends Migration
     {
         Schema::create('album_petas', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('ancaman_id')
-                ->constrained('ancamans')
-                ->onDelete('cascade');
-
+            $table->foreignId('ancaman_id')->constrained('ancamans')->cascadeOnDelete();
             $table->string('judul_peta');
             $table->string('gambar');
             $table->text('deskripsi')->nullable();
-
             $table->timestamps();
         });
     }

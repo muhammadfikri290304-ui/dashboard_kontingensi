@@ -1,0 +1,367 @@
+/* ═══════════════════════════════════════════════════════════
+   SIGAB — Variabel & Komponen Halaman Publik (Tsunami/Bencana)
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+    --bg-deep: #f0f9ff;
+    --bg-dark: #ffffff;
+    --bg-panel: #ffffff;
+    --bg-card: #f8fafc;
+    --bg-item: #f1f5f9;
+    --border: #bfdbfe;
+    --border-hi: #2563eb;
+    --accent-orange: #f97316;
+    --accent-blue: #2563eb;
+    --text-hi: #0f172a;
+    --text-mid: #334155;
+    --text-lo: #64748b;
+}
+
+/* Tema vulkanik (Gunung Marapi / halaman merah-oranye) */
+.sigab-theme-volcano {
+    --bg-deep: #fffaf8;
+    --bg-dark: #ffffff;
+    --bg-panel: #ffffff;
+    --bg-card: #fff5f0;
+    --bg-item: #fff8f5;
+    --border: #fecaca;
+    --border-hi: #ea580c;
+    --accent-orange: #f97316;
+    --accent-red: #dc2626;
+    --text-hi: #1c1917;
+    --text-mid: #57534e;
+    --text-lo: #78716c;
+}
+
+/* ── Reset dasar ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body.sigab-public {
+    font-family: 'Segoe UI', 'Space Grotesk', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-hi);
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* ── Topbar umum ── */
+.sigab-topbar {
+    background: linear-gradient(90deg, var(--bg-dark), var(--bg-deep));
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 16px rgba(37, 99, 235, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.sigab-topbar-brand {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+.sigab-theme-volcano .sigab-topbar-brand {
+    color: var(--accent-orange, #ea580c);
+}
+
+.sigab-topbar nav ul {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.sigab-topbar nav ul li a {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--text-lo);
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.sigab-topbar nav ul li a:hover,
+.sigab-topbar nav ul li a.active {
+    color: var(--accent-blue);
+    background: var(--bg-item);
+    border-color: var(--border);
+}
+
+.sigab-theme-volcano .sigab-topbar nav ul li a:hover,
+.sigab-theme-volcano .sigab-topbar nav ul li a.active {
+    color: var(--accent-orange, #ea580c);
+    background: var(--bg-item);
+    border-color: var(--border);
+}
+
+.sigab-btn-back {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--accent-blue);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+}
+
+.sigab-btn-back:hover {
+    background: var(--bg-item);
+    border-color: var(--border-hi);
+}
+
+.sigab-theme-volcano .sigab-btn-back {
+    color: var(--accent-red, #dc2626);
+}
+
+/* ── Kartu & panel ── */
+.sigab-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(37, 99, 235, 0.06);
+}
+
+.sigab-card h2,
+.sigab-card h3 {
+    color: var(--text-hi);
+    margin-bottom: 12px;
+}
+
+/* ── Sidebar peta ── */
+.sigab-sidebar {
+    width: 300px;
+    background: var(--bg-dark);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.sigab-sidebar-header {
+    padding: 14px 16px;
+    background: var(--bg-item);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--accent-blue);
+    font-size: 13px;
+}
+
+.sigab-theme-volcano .sigab-sidebar-header {
+    color: var(--accent-orange, #ea580c);
+}
+
+.sigab-sidebar-body {
+    padding: 12px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* ── Item list ── */
+.sigab-list-item {
+    background: var(--bg-item);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+}
+
+.sigab-list-item:hover {
+    border-color: var(--border-hi);
+}
+
+/* ── Badge status ── */
+.sigab-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sigab-badge-blue {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.sigab-badge-orange {
+    background: #fff7ed;
+    color: #ea580c;
+    border: 1px solid #fed7aa;
+}
+
+.sigab-badge-red {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.sigab-badge-green {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+/* ── Layout peta full ── */
+.sigab-map-layout {
+    display: flex;
+    height: calc(100vh - 53px);
+}
+
+.sigab-map-main {
+    flex: 1;
+    position: relative;
+}
+
+.sigab-map-main #map {
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Auth pages ── */
+.sigab-auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f0f9ff 0%, #fff7ed 50%, #ffffff 100%);
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+}
+
+.sigab-auth-box {
+    background: #ffffff;
+    padding: 36px 32px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 8px 32px rgba(37, 99, 235, 0.1);
+}
+
+.sigab-auth-box h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    color: #0f172a;
+    font-size: 1.5rem;
+}
+
+.sigab-auth-subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-bottom: 24px;
+}
+
+.sigab-auth-logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sigab-auth-logo img {
+    height: 48px;
+    object-fit: contain;
+}
+
+.sigab-auth-box input {
+    width: 100%;
+    padding: 11px 14px;
+    margin: 8px 0;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #0f172a;
+    background: #f8fafc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sigab-auth-box input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: #fff;
+}
+
+.sigab-auth-box button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.sigab-auth-box button[type="submit"]:hover {
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    transform: translateY(-1px);
+}
+
+.sigab-auth-box .btn-secondary-auth {
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    background: #fff7ed;
+    color: #ea580c;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.sigab-auth-box .btn-secondary-auth:hover {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.sigab-auth-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 13px;
+}
+
+.sigab-auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.sigab-auth-footer a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sigab-auth-footer a:hover {
+    text-decoration: underline;
+}

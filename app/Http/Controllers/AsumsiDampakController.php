@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Ancaman;
 use App\Models\AsumsiDampak;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AsumsiDampakController extends Controller
 {
@@ -24,20 +25,34 @@ class AsumsiDampakController extends Controller
         return view('asumsi_dampak.create', compact('ancamans'));
     }
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'ancaman_id' => 'required',
-            'kategori' => 'required',
-            'deskripsi' => 'required',
-        ]);
+   public function store(Request $request)
+{
+    $request->validate([
+        'ancaman_id' => 'required',
+        'kategori' => 'required',
+        'deskripsi' => 'required',
+        'file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:2048'
+    ]);
 
-        AsumsiDampak::create($request->all());
+    $data = $request->all();
 
-        return redirect()
-            ->route('asumsi-dampak.index')
-            ->with('success', 'Data asumsi dampak berhasil ditambahkan');
+    // upload file
+    if ($request->hasFile('file')) {
+        $data['file'] = $request->file('file')->store('asumsi_dampak', 'public');
     }
+
+    AsumsiDampak::create($data);
+
+    return redirect()
+        ->route('asumsi-dampak.index')
+        ->with('success', 'Data asumsi dampak berhasil ditambahkan');
+}
+
+public function show($id)
+{
+    $item = AsumsiDampak::findOrFail($id);
+    return view('asumsi_dampak.show', compact('item'));
+}
 
     public function edit(string $id)
     {
@@ -51,22 +66,36 @@ class AsumsiDampakController extends Controller
         ));
     }
 
-    public function update(Request $request, string $id)
-    {
-        $asumsiDampak = AsumsiDampak::findOrFail($id);
+   public function update(Request $request, string $id)
+{
+    $asumsiDampak = AsumsiDampak::findOrFail($id);
 
-        $request->validate([
-            'ancaman_id' => 'required',
-            'kategori' => 'required',
-            'deskripsi' => 'required',
-        ]);
+    $request->validate([
+        'ancaman_id' => 'required',
+        'kategori' => 'required',
+        'deskripsi' => 'required',
+        'file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx|max:2048'
+    ]);
 
-        $asumsiDampak->update($request->all());
+    $data = $request->all();
 
-        return redirect()
-            ->route('asumsi-dampak.index')
-            ->with('success', 'Data asumsi dampak berhasil diupdate');
+    // jika upload file baru
+    if ($request->hasFile('file')) {
+
+        // hapus file lama (jika ada)
+        if ($asumsiDampak->file && Storage::disk('public')->exists($asumsiDampak->file)) {
+            Storage::disk('public')->delete($asumsiDampak->file);
+        }
+
+        $data['file'] = $request->file('file')->store('asumsi_dampak', 'public');
     }
+
+    $asumsiDampak->update($data);
+
+    return redirect()
+        ->route('asumsi-dampak.index')
+        ->with('success', 'Data asumsi dampak berhasil diupdate');
+}
 
     public function destroy(string $id)
     {

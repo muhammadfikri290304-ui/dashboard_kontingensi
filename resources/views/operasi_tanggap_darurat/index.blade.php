@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 
-@section('title', 'Data Operasi Tanggap Darurat')
+@section('title', 'Data Operasi')
 
 @section('content_header')
     <h1>Data Operasi Tanggap Darurat</h1>
@@ -9,158 +9,74 @@
 @section('content')
 
 <div class="card">
-
     <div class="card-header">
-
-        <a href="{{ route('operasi.create') }}"
-            class="btn btn-primary">
-
-            <i class="fas fa-plus"></i> Tambah Data
-
+        <a href="{{ route('operasi.create') }}" class="btn btn-primary">
+            + Tambah Data
         </a>
-
     </div>
 
     <div class="card-body">
 
-        <table id="tableOperasi"
-            class="table table-bordered table-striped">
+       <table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Ancaman</th>
+            <th>Fase</th>
+            <th>File</th>
+            <th>Tindakan</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
 
-            <thead>
+    <tbody>
+        @foreach($fases as $item)
+        <tr>
+            <td>{{ $loop->iteration }}</td>
+            <td>{{ $item->ancaman->nama_ancaman ?? '-' }}</td>
+            <td>{{ $item->nama_fase }}</td>
 
-                <tr>
+            {{-- ✅ FILE DARI FASE --}}
+            <td>
+                @if($item->file)
+                    <a href="{{ asset('storage/'.$item->file) }}" target="_blank">
+                        Lihat File
+                    </a>
+                @else
+                    -
+                @endif
+            </td>
 
-                    <th width="5%">No</th>
-                    <th>Ancaman</th>
-                    <th>Nama Fase</th>
-                    <th>Tindakan</th>
-                    <th width="15%">Aksi</th>
+            <td>
+                <ul>
+                    @foreach($item->tindakans as $t)
+                        <li>{{ $t->tindakan }}</li>
+                    @endforeach
+                </ul>
+            </td>
 
-                </tr>
+            <td>
+                {{-- 🔥 KE SHOW 1 DATA --}}
+                <a href="{{ route('operasi.show', $item->id) }}" class="btn btn-info btn-sm">
+                    Detail
+                </a>
 
-            </thead>
+                <a href="{{ route('operasi.edit', $item->id) }}" class="btn btn-warning btn-sm">
+                    Edit
+                </a>
 
-            <tbody>
-
-                @foreach($operasiTanggapDarurats as $item)
-
-                    <tr>
-
-                        <td>{{ $loop->iteration }}</td>
-
-                        <td>
-                            {{ $item->ancaman->nama_ancaman ?? '-' }}
-                        </td>
-
-                        <td>{{ $item->nama_fase }}</td>
-
-                        <td>{{ $item->tindakan }}</td>
-
-                        <td>
-
-                            <a href="{{ route('operasi.edit', $item->id) }}"
-                                class="btn btn-warning btn-sm">
-
-                                <i class="fas fa-edit"></i>
-
-                            </a>
-
-                            <form action="{{ route('operasi.destroy', $item->id) }}"
-                                method="POST"
-                                class="d-inline formDelete">
-
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit"
-                                    class="btn btn-danger btn-sm">
-
-                                    <i class="fas fa-trash"></i>
-
-                                </button>
-
-                            </form>
-
-                        </td>
-
-                    </tr>
-
-                @endforeach
-
-            </tbody>
-
-        </table>
+                <form action="{{ route('operasi.destroy', $item->id) }}" method="POST" class="d-inline">
+                    @csrf
+                    @method('DELETE')
+                    <button class="btn btn-danger btn-sm">Hapus</button>
+                </form>
+            </td>
+        </tr>
+        @endforeach
+    </tbody>
+</table>
 
     </div>
-
 </div>
-
-@stop
-
-@section('css')
-
-<link rel="stylesheet"
-    href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap4.min.css">
-
-@stop
-
-@section('js')
-
-<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-
-<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap4.min.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<script>
-
-    $(document).ready(function(){
-
-        $('#tableOperasi').DataTable();
-
-        $('.formDelete').submit(function(e){
-
-            e.preventDefault();
-
-            let form = this;
-
-            Swal.fire({
-                title: 'Yakin?',
-                text: 'Data operasi tanggap darurat akan dihapus!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Ya, Hapus',
-                cancelButtonText: 'Batal'
-            }).then((result) => {
-
-                if(result.isConfirmed){
-                    form.submit();
-                }
-
-            });
-
-        });
-
-    });
-
-</script>
-
-@if(session('success'))
-
-<script>
-
-    Swal.fire({
-        icon: 'success',
-        title: 'Berhasil',
-        text: '{{ session('success') }}',
-        timer: 2500,
-        showConfirmButton: false
-    });
-
-</script>
-
-@endif
 
 @stop

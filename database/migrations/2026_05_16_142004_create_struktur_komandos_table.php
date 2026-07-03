@@ -10,16 +10,10 @@ return new class extends Migration
     {
         Schema::create('struktur_komandos', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('ancaman_id')
-                ->constrained('ancamans')
-                ->onDelete('cascade');
-
+            $table->foreignId('ancaman_id')->constrained('ancamans')->cascadeOnDelete();
             $table->string('nama_bidang');
             $table->string('pimpinan')->nullable();
-
             $table->text('tugas')->nullable();
-
             $table->timestamps();
         });
     }

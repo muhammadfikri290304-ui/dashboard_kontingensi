@@ -10,24 +10,12 @@ return new class extends Migration
     {
         Schema::create('logistiks', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('ancaman_id')
-                ->constrained('ancamans')
-                ->onDelete('cascade');
-
+            $table->foreignId('ancaman_id')->constrained('ancamans')->cascadeOnDelete();
             $table->string('nama_logistik');
-
             $table->integer('jumlah')->default(0);
             $table->string('satuan')->nullable();
-
-            $table->enum('status_ketersediaan', [
-                'aman',
-                'menipis',
-                'habis'
-            ])->default('aman');
-
+            $table->enum('status_ketersediaan', ['aman', 'menipis', 'habis'])->default('aman');
             $table->integer('persentase')->default(0);
-
             $table->timestamps();
         });
     }

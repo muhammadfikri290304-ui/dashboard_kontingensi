@@ -10,25 +10,16 @@ return new class extends Migration
     {
         Schema::create('wilayah_terdampaks', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('ancaman_id')
-                ->constrained('ancamans')
-                ->onDelete('cascade');
-
+            $table->foreignId('ancaman_id')->constrained('ancamans')->cascadeOnDelete();
             $table->string('nama_wilayah');
-
             $table->bigInteger('jumlah_penduduk')->default(0);
             $table->bigInteger('mengungsi')->default(0);
-
             $table->bigInteger('meninggal')->default(0);
             $table->bigInteger('hilang')->default(0);
-
             $table->bigInteger('luka_berat')->default(0);
             $table->bigInteger('luka_sedang')->default(0);
             $table->bigInteger('luka_ringan')->default(0);
-
             $table->bigInteger('wna_terdampak')->default(0);
-
             $table->timestamps();
         });
     }

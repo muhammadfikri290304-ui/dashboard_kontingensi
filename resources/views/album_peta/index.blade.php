@@ -12,7 +12,7 @@
 
     <div class="card-header">
 
-        <a href="{{ route('album-peta.create', $ancaman_id) }}"
+        <a href="{{ route('album-peta.create') }}"
             class="btn btn-primary">
 
             <i class="fas fa-plus"></i> Tambah Data
@@ -71,14 +71,14 @@
 
                         <td>
 
-                            <a href="{{ route('album-peta.edit', [$ancaman_id, $item->id]) }}"
+                            <a href="{{ route('album-peta.edit', [$item->id]) }}"
                                 class="btn btn-warning btn-sm">
 
                                 <i class="fas fa-edit"></i>
 
                             </a>
 
-                            <form action="{{ route('album-peta.destroy', [$ancaman_id, $item->id]) }}"
+                            <form action="{{ route('album-peta.destroy', [$item->id]) }}"
                                 method="POST"
                                 class="d-inline formDelete">
 
@@ -167,7 +167,7 @@
     Swal.fire({
         icon: 'success',
         title: 'Berhasil',
-        text: '{{ session('success') }}',
+        text: "{{ session('success') }}",
         timer: 2500,
         showConfirmButton: false
     });

@@ -66,4 +66,13 @@ class LogistikController extends Controller
             ->route('logistik.index')
             ->with('success', 'Data logistik berhasil dihapus');
     }
+
+    public function show($ancaman_id)
+{
+    $ancaman = Ancaman::findOrFail($ancaman_id);
+
+    $logistiks = Logistik::where('ancaman_id', $ancaman_id)->get();
+
+    return view('logistik.show', compact('ancaman', 'logistiks'));
+}
 }

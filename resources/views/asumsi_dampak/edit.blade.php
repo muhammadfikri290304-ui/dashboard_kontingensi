@@ -12,9 +12,10 @@
 
     <div class="card-body">
 
-        <form action="{{ route('asumsi-dampak.update', $asumsiDampak->id) }}"
-            method="POST"
-            id="formEdit">
+<form action="{{ route('asumsi-dampak.update', $asumsiDampak->id) }}"
+      method="POST"
+      enctype="multipart/form-data"
+      id="formEdit">
 
             @csrf
             @method('PUT')
@@ -53,6 +54,25 @@
                     required>
 
             </div>
+
+            <div class="form-group">
+
+    <label>File</label>
+
+    <input type="file"
+           name="file"
+           class="form-control">
+
+    @if($asumsiDampak->file)
+        <small style="display:block; margin-top:8px;">
+            File sekarang:
+            <a href="{{ asset('storage/' . $asumsiDampak->file) }}" target="_blank">
+                Lihat File
+            </a>
+        </small>
+    @endif
+
+</div>
 
             <div class="form-group">
 

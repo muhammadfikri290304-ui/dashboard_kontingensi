@@ -34,6 +34,7 @@
                     <th>Ancaman</th>
                     <th>Kategori</th>
                     <th>Deskripsi</th>
+                    <th>File</th>
                     <th width="15%">Aksi</th>
 
                 </tr>
@@ -55,6 +56,20 @@
                         <td>{{ $item->kategori }}</td>
 
                         <td>{{ $item->deskripsi }}</td>
+
+                        <td>
+    @if($item->file)
+        <a href="{{ asset('storage/' . $item->file) }}"
+            target="_blank"
+            class="btn btn-info btn-sm">
+
+            <i class="fas fa-file"></i> Lihat
+
+        </a>
+    @else
+        -
+    @endif
+</td>
 
                         <td>
 

@@ -11,13 +11,18 @@ class StrukturKomando extends Model
 
     protected $fillable = [
         'ancaman_id',
-        'nama_bidang',
-        'pimpinan',
-        'tugas'
+        'nama_bidang'
     ];
 
+    // Relasi ke Ancaman
     public function ancaman()
     {
         return $this->belongsTo(Ancaman::class);
+    }
+
+    // Relasi ke Tugas & Fungsi (1 ke banyak)
+    public function tugasFungsi()
+    {
+        return $this->hasMany(TugasFungsi::class);
     }
 }

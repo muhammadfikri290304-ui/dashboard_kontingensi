@@ -14,10 +14,11 @@ use App\Models\StrukturKomando;
 use App\Models\PoskoKomando;
 use App\Models\TitikEvakuasi;
 use App\Models\JaringanKomunikasi;
-use App\Models\OperasiTanggapDarurat;
+use App\Models\OperasiTanggapDaruratFase;
 use App\Models\PetaRawan;
 use App\Models\AlbumPeta;
 use App\Models\Dokumen;
+use App\Models\Ews;
 
 class DashboardController extends Controller
 {
@@ -70,11 +71,21 @@ class DashboardController extends Controller
         $totalKapasitasEvakuasi = $titikEvakuasis->sum('kapasitas');
         $jumlahShelterAktif     = $titikEvakuasis->count();
 
+        $ews = Ews::where('ancaman_id', $ancaman_id)->get();
+
+$ewsAktif = Ews::where('ancaman_id', $ancaman_id)
+    ->where('kondisi', 'Aktif')
+    ->count();
+
+$ewsTidakAktif = Ews::where('ancaman_id', $ancaman_id)
+    ->where('kondisi', 'Tidak Aktif')
+    ->count();
+
         // ── Jaringan Komunikasi ──
         $jaringanKomunikasis = JaringanKomunikasi::where('ancaman_id', $ancaman_id)->get();
 
         // ── Operasi Tanggap Darurat ──
-        $operasiTanggapDarurats = OperasiTanggapDarurat::where('ancaman_id', $ancaman_id)->get();
+        $OperasiTanggapDaruratFase = OperasiTanggapDaruratFase::where('ancaman_id', $ancaman_id)->get();
 
         // ── Peta Rawan (dikelompokkan per level risiko) ──
         $petaRawans = PetaRawan::where('ancaman_id', $ancaman_id)->get()->groupBy('level_risiko');
@@ -106,12 +117,15 @@ class DashboardController extends Controller
             'totalKapasitasEvakuasi',
             'jumlahShelterAktif',
             'jaringanKomunikasis',
-            'operasiTanggapDarurats',
+            'OperasiTanggapDaruratFase',
             'petaRawans',
             'albumPetas',
             'dokumens',
             'semuaAncaman',
-            'ancaman_id'
+            'ancaman_id',
+            'ews',
+'ewsAktif',
+'ewsTidakAktif',
         ));
     }
 }

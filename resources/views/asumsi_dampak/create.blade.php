@@ -12,9 +12,10 @@
 
     <div class="card-body">
 
-        <form action="{{ route('asumsi-dampak.store') }}"
-            method="POST"
-            id="formSimpan">
+<form action="{{ route('asumsi-dampak.store') }}"
+    method="POST"
+    enctype="multipart/form-data"
+    id="formSimpan">
 
             @csrf
 
@@ -62,6 +63,20 @@
                     required></textarea>
 
             </div>
+
+            <div class="form-group">
+
+    <label>File (Opsional)</label>
+
+    <input type="file"
+        name="file"
+        class="form-control">
+
+    <small class="text-muted">
+        Format: PDF, JPG, PNG, DOC (Max 2MB)
+    </small>
+
+</div>
 
             <button type="submit"
                 class="btn btn-success">

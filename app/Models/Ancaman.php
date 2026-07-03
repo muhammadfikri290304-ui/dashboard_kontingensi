@@ -14,6 +14,7 @@ class Ancaman extends Model
     protected $fillable = [
         'bencana_id',
         'nama_ancaman',
+        'foto',
         'magnitudo',
         'tinggi_gelombang',
 

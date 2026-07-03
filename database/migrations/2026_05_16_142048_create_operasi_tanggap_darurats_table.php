@@ -10,14 +10,9 @@ return new class extends Migration
     {
         Schema::create('operasi_tanggap_darurats', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('ancaman_id')
-                ->constrained('ancamans')
-                ->onDelete('cascade');
-
+            $table->foreignId('ancaman_id')->constrained('ancamans')->cascadeOnDelete();
             $table->string('nama_fase');
             $table->text('tindakan');
-
             $table->timestamps();
         });
     }

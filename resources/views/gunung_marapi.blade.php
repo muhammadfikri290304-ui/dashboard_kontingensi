@@ -19,17 +19,18 @@
         }
 
         :root {
-            /* ── TEMA VULKANIK (merah-oranye gelap) ── */
-            --bg-deep:  #140909;
-            --bg-dark:  #1d0f0f;
-            --bg-panel: #251313;
-            --bg-card:  #311616;
-            --bg-item:  #1a0c0c;
-            --border:   #5b1d1d;
-            --border-hi:#dc2626;
-            --text-hi:  #fef2f2;
-            --text-mid: #c4a09a;
-            --text-lo:  #7a3d3d;
+            --bg-deep:  #fffaf8;
+            --bg-dark:  #ffffff;
+            --bg-panel: #ffffff;
+            --bg-card:  #fff5f0;
+            --bg-item:  #fff8f5;
+            --border:   #fecaca;
+            --border-hi:#ea580c;
+            --accent-orange: #f97316;
+            --accent-red: #dc2626;
+            --text-hi:  #1c1917;
+            --text-mid: #57534e;
+            --text-lo:  #78716c;
         }
 
         html, body { height: 100%; }
@@ -43,7 +44,7 @@
 
         /* ── TOPBAR ── */
         .topbar {
-            background: linear-gradient(90deg, #120707, #1d0e0e);
+            background: linear-gradient(90deg, #ffffff, #fff7ed);
             border-bottom: 1px solid var(--border);
             height: 52px;
             display: flex;
@@ -53,26 +54,13 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 20px rgba(0,0,0,.6);
+            box-shadow: 0 2px 16px rgba(234, 88, 12, .08);
         }
 
         .topbar-left {
             display: flex;
             align-items: center;
             gap: 14px;
-        }
-
-        .logo-shield {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, #b91c1c, #7f1d1d);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            box-shadow: 0 0 12px rgba(185,28,28,.45);
-            flex-shrink: 0;
         }
 
         .dash-title {
@@ -97,35 +85,18 @@
             text-transform: uppercase;
         }
 
-        .status-badge.normal {
-            background: #2a1010;
-            color: #a06060;
-            border: 1px solid #5b1d1d;
-        }
-
-        .status-badge.siaga {
-            background: #431407;
-            color: #fb923c;
-            border: 1px solid #7c3000;
-        }
-
-        .status-badge.awas {
-            background: #7c2d12;
-            color: #fcd34d;
-            border: 1px solid #ca8a04;
-        }
-
+        .status-badge.normal  { background:#fff7ed; color:#ea580c; border:1px solid #fed7aa; }
+        .status-badge.siaga   { background:#fff7ed; color:#c2410c; border:1px solid #fdba74; }
+        .status-badge.awas    { background:#7c2d12; color:#fcd34d; border:1px solid #ca8a04; }
         .status-badge.darurat {
-            background: #dc2626;
-            color: #fff;
-            border: 1px solid #ef4444;
-            box-shadow: 0 0 14px rgba(220,38,38,.5);
+            background:#dc2626; color:#fff; border:1px solid #ef4444;
+            box-shadow:0 0 14px rgba(220,38,38,.5);
             animation: stab-pulse 2s infinite;
         }
 
         @keyframes stab-pulse {
-            0%,100% { box-shadow: 0 0 14px rgba(220,38,38,.5) }
-            50%      { box-shadow: 0 0 24px rgba(220,38,38,.85) }
+            0%,100% { box-shadow:0 0 14px rgba(220,38,38,.5) }
+            50%      { box-shadow:0 0 24px rgba(220,38,38,.85) }
         }
 
         .clock-wrap { text-align: right; }
@@ -134,19 +105,15 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 14px;
             font-weight: 600;
-            color: #fca5a5;
+            color: #ea580c;
         }
 
-        .clock-date {
-            font-size: 10px;
-            color: var(--text-lo);
-            margin-top: 1px;
-        }
+        .clock-date { font-size:10px; color:var(--text-lo); margin-top:1px; }
 
         .btn-back {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            color: #f87171;
+            color: #dc2626;
             padding: 6px 14px;
             border-radius: 6px;
             font-size: 11px;
@@ -158,8 +125,9 @@
 
         /* ── ALERT BANNER ── */
         .alert-banner {
-            background: linear-gradient(90deg, #450a0a, #7f1d1d, #450a0a);
-            border-bottom: 2px solid #dc2626;
+            background: linear-gradient(90deg,#fff7ed,#fef2f2,#fff7ed);
+            border-bottom: 2px solid #fecaca;
+            color: #991b1b;
             padding: 7px 18px;
             display: flex;
             align-items: center;
@@ -168,8 +136,7 @@
         }
 
         .alert-dot {
-            width: 9px;
-            height: 9px;
+            width: 9px; height: 9px;
             background: #f87171;
             border-radius: 50%;
             flex-shrink: 0;
@@ -182,17 +149,11 @@
         }
 
         /* ── LAYOUT ── */
-        .dash-body {
-            padding: 12px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .stat-row   { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
-        .row-3col   { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 10px; }
-        .row-3col2  { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; }
-        .row-4col   { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+        .dash-body { padding:12px 16px; display:flex; flex-direction:column; gap:10px; }
+        .stat-row  { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+        .row-3col  { display:grid; grid-template-columns:1.3fr 1fr 1.2fr; gap:10px; }
+        .row-3col2 { display:grid; grid-template-columns:1fr 1.2fr 1fr; gap:10px; }
+        .row-4col  { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
 
         /* ── STAT CARD ── */
         .stat-card {
@@ -209,64 +170,38 @@
         .stat-card:hover { transform: translateY(-1px); }
 
         .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            border-radius: 10px 10px 0 0;
+            content:''; position:absolute;
+            top:0; left:0; right:0; height:3px;
+            border-radius:10px 10px 0 0;
         }
 
-        .stat-card.red::before    { background: linear-gradient(90deg,#991b1b,#dc2626); }
-        .stat-card.orange::before { background: linear-gradient(90deg,#9a3412,#ea580c); }
-        .stat-card.amber::before  { background: linear-gradient(90deg,#92400e,#d97706); }
-        .stat-card.rose::before   { background: linear-gradient(90deg,#9f1239,#e11d48); }
+        .stat-card.red::before    { background:linear-gradient(90deg,#991b1b,#dc2626); }
+        .stat-card.orange::before { background:linear-gradient(90deg,#9a3412,#ea580c); }
+        .stat-card.amber::before  { background:linear-gradient(90deg,#92400e,#d97706); }
+        .stat-card.rose::before   { background:linear-gradient(90deg,#9f1239,#e11d48); }
 
-        .stat-card:hover.red    { border-color: #dc2626; }
-        .stat-card:hover.orange { border-color: #ea580c; }
-        .stat-card:hover.amber  { border-color: #d97706; }
-        .stat-card:hover.rose   { border-color: #e11d48; }
+        .stat-card:hover.red    { border-color:#dc2626; }
+        .stat-card:hover.orange { border-color:#ea580c; }
+        .stat-card:hover.amber  { border-color:#d97706; }
+        .stat-card:hover.rose   { border-color:#e11d48; }
 
-        .sc-label {
-            font-size: 9px;
-            color: var(--text-lo);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
+        .sc-label { font-size:9px; color:var(--text-lo); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; font-weight:600; }
+        .sc-value { font-size:20px; font-weight:700; line-height:1.1; }
+        .sc-value.red    { color:#f87171; }
+        .sc-value.orange { color:#fb923c; }
+        .sc-value.amber  { color:#fbbf24; }
+        .sc-value.rose   { color:#fda4af; }
+        .sc-sub { font-size:10px; color:var(--text-lo); margin-top:3px; }
+        .sc-badges { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
 
-        .sc-value { font-size: 20px; font-weight: 700; line-height: 1.1; }
-        .sc-value.red    { color: #f87171; }
-        .sc-value.orange { color: #fb923c; }
-        .sc-value.amber  { color: #fbbf24; }
-        .sc-value.rose   { color: #fda4af; }
-
-        .sc-sub { font-size: 10px; color: var(--text-lo); margin-top: 3px; }
-
-        .sc-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 8px;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            padding: 3px 8px;
-            border-radius: 12px;
-            font-size: 9px;
-            font-weight: 600;
-        }
-
-        .badge.red    { background:#450a0a; color:#fca5a5; border:1px solid #7f1d1d; }
-        .badge.orange { background:#431407; color:#fdba74; border:1px solid #7c2d12; }
-        .badge.amber  { background:#422006; color:#fcd34d; border:1px solid #713f12; }
-        .badge.rose   { background:#4c0519; color:#fda4af; border:1px solid #881337; }
-        .badge.green  { background:#052e16; color:#86efac; border:1px solid #166534; }
-        .badge.yellow { background:#422006; color:#fcd34d; border:1px solid #713f12; }
-        .badge.gray   { background:#2a1616; color:#c4a09a; border:1px solid #5b1d1d; }
+        .badge { display:inline-flex; align-items:center; gap:3px; padding:3px 8px; border-radius:12px; font-size:9px; font-weight:600; }
+        .badge.red    { background:#fef2f2; color:#dc2626; border:1px solid #fecaca; }
+        .badge.orange { background:#fff7ed; color:#ea580c; border:1px solid #fed7aa; }
+        .badge.amber  { background:#fffbeb; color:#d97706; border:1px solid #fde68a; }
+        .badge.rose   { background:#fff1f2; color:#e11d48; border:1px solid #fecdd3; }
+        .badge.green  { background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
+        .badge.yellow { background:#fffbeb; color:#d97706; border:1px solid #fde68a; }
+        .badge.gray   { background:#f5f5f4; color:#78716c; border:1px solid #e7e5e4; }
 
         /* ── PANEL ── */
         .panel {
@@ -291,7 +226,7 @@
         .panel-title {
             font-size: 10px;
             font-weight: 700;
-            color: #f87171;
+            color: #dc2626;
             text-transform: uppercase;
             letter-spacing: .8px;
             display: flex;
@@ -299,17 +234,9 @@
             gap: 6px;
         }
 
-        .panel-tag {
-            font-size: 9px;
-            color: var(--text-lo);
-            font-family: 'JetBrains Mono', monospace;
-        }
+        .panel-tag { font-size:9px; color:var(--text-lo); font-family:'JetBrains Mono',monospace; }
 
-        .panel-body {
-            padding: 12px 14px;
-            flex: 1;
-            overflow-y: auto;
-        }
+        .panel-body { padding:12px 14px; flex:1; overflow-y:auto; }
 
         .section-label {
             font-size: 9px;
@@ -339,49 +266,32 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(20,9,9,.75);
+            background: rgba(255,255,255,.55);
             transition: background .2s;
         }
 
-        .map-wrap:hover .map-overlay { background: rgba(20,9,9,.5); }
+        .map-wrap:hover .map-overlay { background:rgba(255,255,255,.35); }
 
         .map-label {
-            background: rgba(20,9,9,.9);
-            color: #f87171;
+            background: rgba(255,255,255,.95);
+            color: #dc2626;
             font-size: 11px;
             padding: 5px 12px;
             border-radius: 5px;
-            border: 1px solid #7f1d1d;
+            border: 1px solid #fecaca;
             font-weight: 600;
         }
 
-        .zone-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
-        }
+        .zone-legend { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
 
-        .zone-item {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 10px;
-            color: #c4a09a;
-        }
-
-        .zone-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
+        .zone-item { display:flex; align-items:center; gap:4px; font-size:10px; color:var(--text-mid); }
+        .zone-dot  { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 
         .map-action {
             margin-top: 8px;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            color: #f87171;
+            color: #ea580c;
             padding: 6px 10px;
             border-radius: 6px;
             font-size: 10px;
@@ -397,504 +307,323 @@
             text-decoration: none;
         }
 
-        .map-action:hover { border-color: var(--border-hi); }
+        .map-action:hover { border-color:var(--border-hi); background:#fff7ed; }
 
         /* ── SKENARIO ── */
         .prob-ring { width:82px; height:82px; margin:0 auto 8px; position:relative; }
         .prob-ring svg { width:82px; height:82px; transform:rotate(-90deg); }
 
         .prob-inner {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
+            position: absolute; inset:0;
+            display: flex; align-items:center; justify-content:center; flex-direction:column;
         }
 
-        .prob-pct {
-            font-size: 20px;
-            font-weight: 700;
-            color: #f97316;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .prob-sub { font-size: 9px; color: var(--text-lo); }
+        .prob-pct { font-size:20px; font-weight:700; color:#f97316; font-family:'JetBrains Mono',monospace; }
+        .prob-sub { font-size:9px; color:var(--text-lo); }
 
         .skenario-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 4px 0;
-            border-bottom: 1px solid var(--border);
+            display:flex; justify-content:space-between; align-items:center;
+            padding:4px 0; border-bottom:1px solid var(--border);
         }
-
-        .skenario-row:last-child { border-bottom: none; }
-        .skenario-label { color: var(--text-lo); font-size: 10px; }
-
-        .skenario-val {
-            font-size: 10px;
-            font-weight: 600;
-            color: var(--text-hi);
-            max-width: 55%;
-            text-align: right;
-        }
-
-        .skenario-val.red    { color: #f87171; }
-        .skenario-val.orange { color: #fb923c; }
+        .skenario-row:last-child { border-bottom:none; }
+        .skenario-label { color:var(--text-lo); font-size:10px; }
+        .skenario-val   { font-size:10px; font-weight:600; color:var(--text-hi); max-width:55%; text-align:right; }
+        .skenario-val.red    { color:#f87171; }
+        .skenario-val.orange { color:#fb923c; }
 
         .time-row { display:flex; gap:6px; margin-top:8px; }
 
-        .time-box {
-            flex: 1;
-            background: #7c2d12;
-            border-radius: 6px;
-            padding: 4px 6px;
-            text-align: center;
-            border: 1px solid #9a3412;
-        }
+        .time-box { flex:1; background:#fff7ed; border-radius:6px; padding:4px 6px; text-align:center; border:1px solid #fed7aa; }
+        .time-box.alt { background:#fef2f2; border-color:#fecaca; }
+        .time-num { font-size:9px; font-weight:700; color:#ea580c; font-family:'JetBrains Mono',monospace; }
+        .time-num.alt { color:#dc2626; }
+        .time-unit { font-size:9px; color:var(--text-lo); margin-top:1px; }
 
-        .time-box.alt { background: #3d1a1a; border-color: var(--border); }
-
-        .time-num {
-            font-size: 9px;
-            font-weight: 700;
-            color: #fb923c;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .time-num.alt { color: #fca5a5; }
-        .time-unit { font-size: 9px; color: var(--text-lo); margin-top: 1px; }
-
-        /* ── KRB VULKANIK ── */
+        /* ── KRB ── */
         .krb-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 8px;
-            background: var(--bg-item);
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            font-size: 10px;
-            margin-bottom: 5px;
+            display:flex; align-items:center; gap:8px;
+            padding:5px 8px; background:var(--bg-item);
+            border-radius:6px; border:1px solid var(--border);
+            font-size:10px; margin-bottom:5px;
         }
 
         .krb-badge {
-            width: 22px;
-            height: 22px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 9px;
-            font-weight: 700;
-            flex-shrink: 0;
+            width:22px; height:22px; border-radius:4px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:9px; font-weight:700; flex-shrink:0;
         }
 
-        .krb-badge.tinggi  { background:#450a0a; color:#fca5a5; border:1px solid #7f1d1d; }
-        .krb-badge.sedang  { background:#431407; color:#fdba74; border:1px solid #7c2d12; }
-        .krb-badge.rendah  { background:#052e16; color:#86efac; border:1px solid #166534; }
-
-        /* ── KOMANDO ── */
-        .komando-tree { display:flex; flex-direction:column; align-items:center; }
-
-        .komando-top {
-            background: linear-gradient(135deg,#5b1d1d,#3d1212);
-            border: 1px solid var(--border-hi);
-            border-radius: 7px;
-            padding: 7px 16px;
-            text-align: center;
-            font-size: 11px;
-            font-weight: 700;
-            color: #fca5a5;
-            min-width: 190px;
-        }
-
-        .komando-top-sub { font-size:9px; color:var(--text-lo); font-weight:400; margin-top:2px; }
-        .komando-line { width:1px; height:14px; background:var(--border); }
-
-        .komando-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            width: 100%;
-            margin-top: 14px;
-        }
-
-        .komando-box {
-            background: var(--bg-item);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 6px 8px;
-            text-align: center;
-            font-size: 10px;
-            color: #f87171;
-            cursor: pointer;
-            transition: border-color .2s;
-        }
-
-        .komando-box:hover { border-color: var(--border-hi); }
+        .krb-badge.tinggi { background:#fef2f2; color:#dc2626; border:1px solid #fecaca; }
+        .krb-badge.sedang { background:#fff7ed; color:#ea580c; border:1px solid #fed7aa; }
+        .krb-badge.rendah { background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
 
         /* ── LOGISTIK ── */
-        .logistik-item { margin-bottom: 8px; }
-        .logistik-item:last-child { margin-bottom: 0; }
-
-        .logistik-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-        }
-
-        .logistik-name { font-size: 11px; color: var(--text-hi); }
-
-        .logistik-pct {
-            font-size: 10px;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .prog-track { height:7px; background:var(--bg-item); border-radius:4px; overflow:hidden; }
-
-        .prog-fill { height:100%; border-radius:4px; transition:width .6s; }
+        .logistik-item { margin-bottom:8px; }
+        .logistik-item:last-child { margin-bottom:0; }
+        .logistik-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+        .logistik-name  { font-size:11px; color:var(--text-hi); }
+        .logistik-pct   { font-size:10px; font-weight:700; font-family:'JetBrains Mono',monospace; }
+        .prog-track     { height:7px; background:var(--bg-item); border-radius:4px; overflow:hidden; }
+        .prog-fill      { height:100%; border-radius:4px; transition:width .6s; }
         .prog-fill.aman    { background:linear-gradient(90deg,#15803d,#22c55e); }
         .prog-fill.menipis { background:linear-gradient(90deg,#c2410c,#f97316); }
         .prog-fill.habis   { background:linear-gradient(90deg,#991b1b,#ef4444); }
 
-        /* ── EWS / PVMBG ── */
-        .ews-card {
-            background: #2d0a0a;
-            border: 1px solid #7f1d1d;
-            border-radius: 7px;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .ews-dot {
-            width: 10px;
-            height: 10px;
-            background: #ef4444;
-            border-radius: 50%;
-            flex-shrink: 0;
-            animation: ews-pulse 2s infinite;
-        }
-
-        @keyframes ews-pulse {
-            0%,100% { box-shadow:0 0 0 0 rgba(239,68,68,.5) }
-            60%      { box-shadow:0 0 0 7px rgba(239,68,68,0) }
-        }
-
-        .ews-title { font-size:11px; color:#fca5a5; font-weight:700; }
-        .ews-sub   { font-size:9px; color:#f87171; margin-top:1px; }
-
-        /* ── TABS ── */
-        .tab-bar { display:flex; gap:4px; margin-bottom:8px; flex-wrap:wrap; }
-
-        .tab-btn {
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 9px;
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            color: var(--text-lo);
-            background: transparent;
-            transition: all .15s;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .tab-btn.active {
-            background: var(--bg-card);
-            color: #f87171;
-            border-color: var(--border-hi);
-        }
-
-        .tab-panel { display: none; }
-        .tab-panel.active { display:flex; flex-direction:column; gap:3px; }
-
-        .dampak-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4px 0;
-            border-bottom: 1px solid #2a1010;
-        }
-
-        .dampak-row:last-child { border-bottom: none; }
-        .dampak-label { color: var(--text-lo); font-size: 10px; }
-
-        .dampak-val {
-            font-size: 11px;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .dampak-val.red    { color: #f87171; }
-        .dampak-val.orange { color: #fb923c; }
-        .dampak-val.yellow { color: #fbbf24; }
-        .dampak-val.amber  { color: #fcd34d; }
-
         /* ── OPERASI ── */
-        .ops-card {
-            background: var(--bg-item);
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            padding: 8px 10px;
-            margin-bottom: 5px;
-        }
-
-        .ops-card:last-child { margin-bottom: 0; }
-
-        .ops-fase { font-size:10px; font-weight:700; color:#fca5a5; margin-bottom:4px; }
-        .ops-tindakan { font-size:10px; color:var(--text-lo); line-height:1.5; }
+        .ops-card { background:var(--bg-item); border:1px solid var(--border); border-radius:7px; padding:8px 10px; margin-bottom:5px; }
+        .ops-card:last-child { margin-bottom:0; }
+        .ops-fase    { font-size:10px; font-weight:700; color:#dc2626; margin-bottom:4px; }
+        .ops-tindakan{ font-size:10px; color:var(--text-lo); line-height:1.5; }
 
         /* ── EVAKUASI ── */
-        .evak-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
+        .evak-stats  { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px; }
 
-        .evak-stat {
-            background: var(--bg-item);
-            border-radius: 7px;
-            padding: 7px 10px;
-            text-align: center;
-            border: 1px solid var(--border);
-        }
-
-        .evak-num {
-            font-size: 18px;
-            font-weight: 700;
-            color: #fb923c;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .evak-label { font-size:9px; color:var(--text-lo); margin-top:1px; }
+        .evak-stat   { background:var(--bg-item); border-radius:7px; padding:7px 10px; text-align:center; border:1px solid var(--border); }
+        .evak-num    { font-size:18px; font-weight:700; color:#fb923c; font-family:'JetBrains Mono',monospace; }
+        .evak-label  { font-size:9px; color:var(--text-lo); margin-top:1px; }
 
         .evak-item {
-            display: flex;
-            justify-content: space-between;
-            font-size: 10px;
-            padding: 3px 0;
-            border-bottom: 1px solid #2a1010;
+            display:flex; justify-content:space-between;
+            font-size:10px; padding:3px 0; border-bottom:1px solid var(--border);
         }
-
-        .evak-item:last-child { border-bottom: none; }
+        .evak-item:last-child { border-bottom:none; }
 
         /* ── JARINGAN ── */
-        .jaringan-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 0;
-            border-bottom: 1px solid #2a1010;
-        }
+        .jaringan-item { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--border); }
+        .jaringan-item:last-child { border-bottom:none; }
 
-        .jaringan-item:last-child { border-bottom: none; }
-
-        .j-icon {
-            width: 30px;
-            height: 30px;
-            background: var(--bg-card);
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            flex-shrink: 0;
-            border: 1px solid var(--border);
-        }
-
+        .j-icon   { width:30px; height:30px; background:var(--bg-card); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; border:1px solid var(--border); }
         .j-name   { font-size:11px; color:var(--text-hi); font-weight:600; }
         .j-detail { font-size:9px; color:var(--text-lo); margin-top:1px; }
-        .j-status { margin-left: auto; }
+        .j-status { margin-left:auto; }
 
-        .j-badge { padding:3px 8px; border-radius:10px; font-size:9px; font-weight:700; }
-        .j-badge.aktif   { background:#052e16; color:#4ade80; border:1px solid #166534; }
-        .j-badge.standby { background:#2a1010; color:#fca5a5; border:1px solid #7f1d1d; }
+        .j-badge        { padding:3px 8px; border-radius:10px; font-size:9px; font-weight:700; }
+        .j-badge.aktif  { background:#f0fdf4; color:#16a34a; border:1px solid #bbf7d0; }
+        .j-badge.standby{ background:#fff7ed; color:#ea580c; border:1px solid #fed7aa; }
 
         /* ── ALBUM ── */
         .album-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
 
-        .album-card {
-            background: var(--bg-item);
-            border: 1px solid var(--border);
-            border-radius: 7px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: border-color .2s;
-        }
+        .album-card { background:var(--bg-item); border:1px solid var(--border); border-radius:7px; overflow:hidden; cursor:pointer; transition:border-color .2s; }
+        .album-card:hover { border-color:#dc2626; }
 
-        .album-card:hover { border-color: #dc2626; }
-
-        .album-thumb {
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg,#5b1d1d,#2a0e0e);
-            overflow: hidden;
-        }
-
+        .album-thumb { height:56px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#fff7ed,#fef2f2); overflow:hidden; }
         .album-thumb img { width:100%; height:100%; object-fit:cover; }
         .album-label { padding:4px 7px 6px; font-size:9px; color:var(--text-lo); }
 
         /* ── EMPTY STATE ── */
-        .empty-state {
-            text-align: center;
-            padding: 20px 10px;
-            color: var(--text-lo);
-            font-size: 10px;
-        }
-
+        .empty-state { text-align:center; padding:20px 10px; color:var(--text-lo); font-size:10px; }
         .empty-state .icon { font-size:24px; margin-bottom:6px; }
 
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: var(--bg-deep); }
-        ::-webkit-scrollbar-thumb { background: #5b1d1d; border-radius: 10px; }
+        ::-webkit-scrollbar { width:4px; }
+        ::-webkit-scrollbar-track { background:var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background:#fecaca; border-radius:10px; }
+
+        /* ══════════════════════════════
+           ASUMSI DAMPAK — ITEM LINK
+        ══════════════════════════════ */
+        .asumsi-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 8px;
+            border-radius: 7px;
+            background: var(--bg-item);
+            border: 1px solid var(--border);
+            margin-bottom: 5px;
+            text-decoration: none;
+            color: var(--text-hi);
+            transition: border-color .2s, background .2s, transform .15s;
+            cursor: pointer;
+        }
+
+        .asumsi-item:hover {
+            border-color: #ea580c;
+            background: #fff7ed;
+            transform: translateX(3px);
+            color: var(--text-hi);
+        }
+
+        .asumsi-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            color: #ea580c;
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        .asumsi-item:hover .asumsi-num {
+            background: #ffedd5;
+            border-color: #ea580c;
+        }
+
+        .asumsi-body { flex: 1; min-width: 0; }
+
+        .asumsi-kategori {
+            font-size: 11px;
+            color: var(--text-hi);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .asumsi-keterangan {
+            font-size: 10px;
+            color: var(--text-lo);
+            margin-top: 2px;
+            line-height: 1.4;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 200px;
+        }
+
+        .asumsi-nilai {
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .asumsi-arrow {
+            color: #ea580c;
+            font-size: 12px;
+            flex-shrink: 0;
+            opacity: 0;
+            transition: opacity .15s, transform .15s;
+        }
+
+        .asumsi-item:hover .asumsi-arrow {
+            opacity: 1;
+            transform: translateX(2px);
+        }
 
         /* ── CUSTOM MODAL ── */
-.custom-modal-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(20, 9, 9, 0.80);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    align-items: center;
-    justify-content: center;
-}
+        .custom-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15,23,42,.35);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+        }
 
-.custom-modal-backdrop.show {
-    display: flex;
-}
+        .custom-modal-backdrop.show { display:flex; }
 
-.custom-modal-dialog {
-    background: #251313;
-    border: 1px solid #5b1d1d;
-    border-radius: 14px;
-    width: 90%;
-    max-width: 560px;
-    max-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-    animation: modal-pop 0.2s ease;
-}
+        .custom-modal-dialog {
+            background: #ffffff;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            width: 90%;
+            max-width: 560px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 60px rgba(234,88,12,.12);
+            animation: modal-pop .2s ease;
+        }
 
-@keyframes modal-pop {
-    from { opacity: 0; transform: scale(0.95) translateY(-10px); }
-    to   { opacity: 1; transform: scale(1) translateY(0); }
-}
+        @keyframes modal-pop {
+            from { opacity:0; transform:scale(0.95) translateY(-10px); }
+            to   { opacity:1; transform:scale(1) translateY(0); }
+        }
 
-.custom-modal-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid #5b1d1d;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-}
+        .custom-modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #fecaca;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
 
-.custom-modal-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #fca5a5;
-}
+        .custom-modal-title { font-size:14px; font-weight:700; color:#dc2626; }
 
-.custom-modal-close {
-    background: #311616;
-    border: 1px solid #5b1d1d;
-    color: #f87171;
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background .2s, border-color .2s;
-    flex-shrink: 0;
-}
+        .custom-modal-close {
+            background: #fff7ed;
+            border: 1px solid #fecaca;
+            color: #ea580c;
+            width: 30px; height: 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex; align-items:center; justify-content:center;
+            transition: background .2s, border-color .2s;
+            flex-shrink: 0;
+        }
 
-.custom-modal-close:hover {
-    background: #5b1d1d;
-    border-color: #dc2626;
-}
+        .custom-modal-close:hover { background:#ffedd5; border-color:#ea580c; }
 
-.custom-modal-body {
-    padding: 16px 20px;
-    overflow-y: auto;
-    flex: 1;
-}
+        .custom-modal-body { padding:16px 20px; overflow-y:auto; flex:1; }
 
-.custom-modal-body input[type="text"] {
-    width: 100%;
-    background: #1a0c0c;
-    border: 1px solid #5b1d1d;
-    border-radius: 8px;
-    color: #fef2f2;
-    padding: 9px 14px;
-    font-size: 12px;
-    font-family: 'Space Grotesk', sans-serif;
-    outline: none;
-    margin-bottom: 12px;
-    transition: border-color .2s;
-}
+        .custom-modal-body input[type="text"] {
+            width: 100%;
+            background: #fff8f5;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            color: #1c1917;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            outline: none;
+            margin-bottom: 12px;
+            transition: border-color .2s;
+        }
 
-.custom-modal-body input[type="text"]:focus {
-    border-color: #dc2626;
-}
+        .custom-modal-body input[type="text"]:focus { border-color:#dc2626; }
+        .custom-modal-body input[type="text"]::placeholder { color:#a8a29e; }
 
-.custom-modal-body input[type="text"]::placeholder {
-    color: #7a3d3d;
-}
+        .ancaman-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            text-decoration: none;
+            color: #1c1917;
+            transition: background .2s, border-color .2s, transform .15s;
+        }
 
-.ancaman-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-    background: #311616;
-    border: 1px solid #5b1d1d;
-    text-decoration: none;
-    color: #fef2f2;
-    transition: background .2s, border-color .2s, transform .15s;
-}
+        .ancaman-item:hover {
+            background: #ffedd5;
+            border-color: #ea580c;
+            color: #1c1917;
+            transform: translateX(4px);
+        }
 
-.ancaman-item:hover {
-    background: #5b1d1d;
-    border-color: #dc2626;
-    color: #fef2f2;
-    transform: translateX(4px);
-}
+        .btn-ancaman {
+            border: none;
+            background: #dc2626;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+            font-family: 'Space Grotesk', sans-serif;
+        }
 
-.btn-ancaman {
-    border: none;
-    background: #dc2626;
-    color: #fff;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background .2s, transform .2s;
-    font-family: 'Space Grotesk', sans-serif;
-}
-
-.btn-ancaman:hover {
-    background: #ef4444;
-    transform: translateY(-2px);
-}
+        .btn-ancaman:hover { background:#ef4444; transform:translateY(-2px); }
     </style>
 </head>
 
@@ -903,7 +632,7 @@
     {{-- ════════ TOPBAR ════════ --}}
     <div class="topbar">
         <div class="topbar-left">
-            <div class="logo-shield">🌋</div>
+            <img src="{{ asset('asset/img/bpbd.png') }}" alt="Logo" style="height:36px;width:auto;object-fit:contain;">
             <div>
                 <div class="dash-title">Dashboard Rencana Kontingensi — {{ $ancaman->bencana->nama_bencana ?? 'Gunung Marapi' }}</div>
                 <div class="dash-subtitle">{{ $ancaman->bencana->jenis_bencana ?? '-' }}</div>
@@ -916,16 +645,12 @@
             </span>
         </div>
 
-        <button class="btn-ancaman" onclick="bukaModal()">
-            Cari Ancaman
-        </button>
-
         <div style="display:flex;align-items:center;gap:12px">
             <div class="clock-wrap">
                 <div class="clock-time" id="clock">00:00:00</div>
                 <div class="clock-date" id="cdate"></div>
             </div>
-            <a href="{{ url()->previous() }}" class="btn-back">← Kembali</a>
+            <a href="{{ url('/') }}" class="btn-back">← Kembali</a>
         </div>
     </div>
 
@@ -950,14 +675,11 @@
         {{-- ── ROW 1: STAT CARDS ── --}}
         <div class="stat-row">
 
-            {{-- Card: Ancaman Utama --}}
             <div class="stat-card red">
                 <div class="sc-label">⚠ Ancaman Utama</div>
                 <div class="sc-value red">{{ $ancaman->nama_ancaman }}</div>
                 <div class="sc-sub">{{ $ancaman->bencana->nama_bencana ?? '-' }}</div>
-                <div class="sc-sub" style="margin-top:3px;color:#fb923c">
-                    {{ $ancaman->aktivitas_vulkanik }}
-                </div>
+                <div class="sc-sub" style="margin-top:3px;color:#fb923c">{{ $ancaman->aktivitas_vulkanik }}</div>
                 <div class="sc-badges">
                     @if($ancaman->magnitudo)
                     <span class="badge red">🔴 {{ $ancaman->magnitudo }}</span>
@@ -974,7 +696,6 @@
                 </div>
             </div>
 
-            {{-- Card: Radius Erupsi --}}
             <div class="stat-card orange">
                 <div class="sc-label">🌋 Radius Erupsi</div>
                 <div class="sc-value orange">{{ $ancaman->radius_erupsi ?? '-' }}</div>
@@ -991,7 +712,6 @@
                 </div>
             </div>
 
-            {{-- Card: Penduduk Terdampak --}}
             <div class="stat-card amber">
                 <div class="sc-label">👥 Penduduk Terdampak</div>
                 <div class="sc-value amber">{{ number_format($ancaman->penduduk_terdampak) }} Jiwa</div>
@@ -1004,7 +724,6 @@
                 </div>
             </div>
 
-            {{-- Card: Korban Jiwa --}}
             <div class="stat-card rose">
                 <div class="sc-label">📋 Korban Jiwa</div>
                 <div class="sc-value rose">{{ number_format($ancaman->korban_jiwa) }} Jiwa</div>
@@ -1021,7 +740,7 @@
 
         </div>
 
-        {{-- ── ROW 2: PETA ERUPSI + SKENARIO + KRB ── --}}
+        {{-- ── ROW 2: PETA ERUPSI + SKENARIO + KOMANDO ── --}}
         <div class="row-3col">
 
             {{-- Peta Kawasan Rawan Erupsi --}}
@@ -1033,11 +752,9 @@
                 <div class="panel-body">
                     <a href="{{ route('peta-rawan.show', $ancaman_id) }}"
                        class="map-wrap"
-                       style="display:block;text-decoration:none;position:relative">
+                       style="display:block;text-decoration:none;position:relative;margin-bottom:12px">
 
-                        <div id="mini-map"
-                             style="width:100%;height:185px;border-radius:8px;z-index:1">
-                        </div>
+                        <div id="mini-map" style="width:100%;height:185px;border-radius:8px;z-index:1"></div>
 
                         <div class="map-overlay" style="pointer-events:none">
                             <div class="map-label">
@@ -1050,33 +767,39 @@
                         </div>
                     </a>
 
-                    <div class="zone-legend">
-                        @if(isset($petaRawans['tinggi']))
-                        <div class="zone-item">
-                            <div class="zone-dot" style="background:#ef4444"></div> KRB III — Bahaya ({{ $petaRawans['tinggi']->count() }})
+                    <div class="section-label" style="margin-top:4px">Kawasan Rawan Bencana Gunung Api</div>
+
+                    @foreach(['tinggi' => ['III','tinggi','BAHAYA'], 'sedang' => ['II','sedang','WASPADA'], 'rendah' => ['I','rendah','AMAN']] as $level => [$romawi, $cls, $labelBadge])
+                    @if(isset($petaRawans[$level]))
+                    <div class="krb-item">
+                        <div class="krb-badge {{ $cls }}">{{ $romawi }}</div>
+                        <div style="flex:1">
+                            <div style="font-size:10px;font-weight:600;color:{{ $cls === 'tinggi' ? '#fca5a5' : ($cls === 'sedang' ? '#fdba74' : '#86efac') }}">
+                                KRB {{ $romawi }} — {{ $petaRawans[$level]->count() }} Lokasi
+                            </div>
+                            <div style="font-size:9px;color:var(--text-lo)">
+                                {{ $petaRawans[$level]->pluck('nama_lokasi')->take(2)->implode(', ') }}
+                                {{ $petaRawans[$level]->count() > 2 ? '...' : '' }}
+                            </div>
                         </div>
-                        @endif
-                        @if(isset($petaRawans['sedang']))
-                        <div class="zone-item">
-                            <div class="zone-dot" style="background:#f97316"></div> KRB II — Waspada ({{ $petaRawans['sedang']->count() }})
-                        </div>
-                        @endif
-                        @if(isset($petaRawans['rendah']))
-                        <div class="zone-item">
-                            <div class="zone-dot" style="background:#fbbf24"></div> KRB I — Aman ({{ $petaRawans['rendah']->count() }})
-                        </div>
-                        @endif
-                        @if($petaRawans->flatten()->isEmpty())
-                        <div class="zone-item" style="color:#7a3d3d">Belum ada data lokasi</div>
-                        @endif
+                        <span class="badge {{ $cls === 'tinggi' ? 'red' : ($cls === 'sedang' ? 'orange' : 'green') }}">{{ $labelBadge }}</span>
                     </div>
+                    @endif
+                    @endforeach
+
+                    @if($petaRawans->flatten()->isEmpty())
+                    <div class="empty-state">
+                        <div class="icon">🏘</div>Belum ada data KRB.
+                    </div>
+                    @endif
+
                     <a href="{{ route('peta-rawan.show', $ancaman_id) }}" class="map-action">
                         🌋 Buka Peta Interaktif →
                     </a>
                 </div>
             </div>
 
-            {{-- Skenario Kejadian Vulkanik --}}
+            {{-- Skenario Erupsi --}}
             <div class="panel">
                 <div class="panel-header">
                     <div class="panel-title">🔥 Skenario Erupsi</div>
@@ -1087,9 +810,9 @@
                     <div style="text-align:center;margin-bottom:10px">
                         <div class="prob-ring">
                             <svg viewBox="0 0 82 82">
-                                <circle cx="41" cy="41" r="34" fill="none" stroke="#5b1d1d" stroke-width="7" />
+                                <circle cx="41" cy="41" r="34" fill="none" stroke="#fecaca" stroke-width="7"/>
                                 <circle cx="41" cy="41" r="34" fill="none" stroke="#f97316" stroke-width="7"
-                                    stroke-dasharray="213.6" stroke-dashoffset="53.4" stroke-linecap="round" />
+                                    stroke-dasharray="213.6" stroke-dashoffset="53.4" stroke-linecap="round"/>
                             </svg>
                             <div class="prob-inner">
                                 <div class="prob-pct">75%</div>
@@ -1184,10 +907,10 @@
                     @endphp
                     @if($youtubeId)
                     <div style="margin-top:10px">
-                        <div style="font-size:10px;color:#f87171;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:1px">
+                        <div style="font-size:10px;color:#ea580c;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:1px">
                             🎬 Dokumentasi Skenario
                         </div>
-                        <div style="border-radius:8px;overflow:hidden;border:1px solid #7f1d1d;background:#1a0c0c;">
+                        <div style="border-radius:8px;overflow:hidden;border:1px solid #fecaca;background:#fff8f5">
                             <iframe width="100%" height="170"
                                 src="https://www.youtube.com/embed/{{ $youtubeId }}?autoplay=1&mute=1&loop=1&playlist={{ $youtubeId }}"
                                 title="Video Dokumentasi" frameborder="0"
@@ -1207,74 +930,47 @@
                 </div>
             </div>
 
-            {{-- KRB Vulkanik + Komando --}}
+            {{-- Struktur Komando --}}
             <div class="panel">
                 <div class="panel-header">
-                    <div class="panel-title">🏘 KRB & Struktur Komando</div>
-                    <span class="panel-tag">peta_rawans · struktur_komandos</span>
+                    <div class="panel-title">🏛 Struktur Komando</div>
+                    <span class="panel-tag">struktur_komandos</span>
                 </div>
-                <div class="panel-body">
-                    <div class="section-label">Kawasan Rawan Bencana Gunung Api</div>
+                <div class="panel-body" style="padding:10px">
 
-                    @foreach(['tinggi' => ['III','tinggi','BAHAYA'], 'sedang' => ['II','sedang','WASPADA'], 'rendah' => ['I','rendah','AMAN']] as $level => [$romawi, $cls, $labelBadge])
-                    @if(isset($petaRawans[$level]))
-                    <div class="krb-item">
-                        <div class="krb-badge {{ $cls }}">{{ $romawi }}</div>
-                        <div style="flex:1">
-                            <div style="font-size:10px;font-weight:600;color:{{ $cls === 'tinggi' ? '#fca5a5' : ($cls === 'sedang' ? '#fdba74' : '#86efac') }}">
-                                KRB {{ $romawi }} — {{ $petaRawans[$level]->count() }} Lokasi
-                            </div>
-                            <div style="font-size:9px;color:var(--text-lo)">
-                                {{ $petaRawans[$level]->pluck('nama_lokasi')->take(2)->implode(', ') }}
-                                {{ $petaRawans[$level]->count() > 2 ? '...' : '' }}
-                            </div>
-                        </div>
-                        <span class="badge {{ $cls === 'tinggi' ? 'red' : ($cls === 'sedang' ? 'orange' : 'green') }}">{{ $labelBadge }}</span>
-                    </div>
-                    @endif
-                    @endforeach
+                    @if($ancaman->foto)
+                    <div style="border-radius:8px;overflow:hidden;border:1px solid var(--border);cursor:pointer;position:relative"
+                         onclick="bukaFotoKomando('{{ asset('storage/' . $ancaman->foto) }}', '{{ $ancaman->nama_ancaman }}')">
 
-                    @if($petaRawans->flatten()->isEmpty())
-                    <div class="empty-state">
-                        <div class="icon">🏘</div>Belum ada data KRB.
-                    </div>
-                    @endif
+                        <img src="{{ asset('storage/' . $ancaman->foto) }}"
+                             alt="{{ $ancaman->nama_ancaman }}"
+                             style="width:100%;height:260px;object-fit:contain;object-position:center;display:block;background:var(--bg-item);transition:opacity .2s"
+                             onmouseover="this.style.opacity='.85'"
+                             onmouseout="this.style.opacity='1'">
 
-                    <div style="margin-top:10px" class="section-label">Struktur Komando</div>
-
-                    @if($strukturKomandos->count() > 0)
-                    <div class="komando-tree">
-                        <div class="komando-top">
-                            Komando Tanggap Darurat
-                            <div class="komando-top-sub">{{ $ancaman->bencana->nama_bencana ?? '' }}</div>
-                        </div>
-                        <div class="komando-line"></div>
-                        <div class="komando-grid">
-                            @foreach($strukturKomandos->take(4) as $sk)
-                            <div class="komando-box" title="{{ $sk->tugas }}">
-                                {{ $sk->nama_bidang }}
-                                @if($sk->pimpinan)
-                                <div style="font-size:9px;color:var(--text-lo);margin-top:2px">{{ $sk->pimpinan }}</div>
-                                @endif
-                            </div>
-                            @endforeach
+                        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:linear-gradient(transparent,rgba(255,255,255,.85));font-size:9px;color:#fca5a5;font-weight:600;letter-spacing:.5px;pointer-events:none">
+                            📸 {{ $ancaman->nama_ancaman }} · Klik untuk perbesar
                         </div>
                     </div>
                     @else
                     <div class="empty-state">
-                        <div class="icon">🏛</div>Belum ada data struktur komando.
+                        <div class="icon">🏛</div>
+                        Belum ada foto struktur komando.<br>Upload foto di menu Edit Ancaman.
                     </div>
                     @endif
-                    <a href="{{ route('struktur-komando.index', $ancaman_id) }}" class="map-action" style="margin-top:8px">📋 Lihat Struktur Lengkap →</a>
+
+                    <a href="{{ route('struktur-komando.show', $ancaman_id) }}" class="map-action" style="margin-top:10px">
+                        🏛 Lihat Struktur Lengkap →
+                    </a>
                 </div>
             </div>
 
         </div>
 
-        {{-- ── ROW 3: LOGISTIK + DAMPAK + OPERASI ── --}}
+        {{-- ── ROW 3: LOGISTIK + ASUMSI DAMPAK + OPERASI ── --}}
         <div class="row-3col2">
 
-            {{-- Sumber Daya & Logistik --}}
+            {{-- Logistik --}}
             <div class="panel">
                 <div class="panel-header">
                     <div class="panel-title">📦 Sumber Daya & Logistik</div>
@@ -1306,169 +1002,144 @@
                         <div class="icon">📦</div>Belum ada data logistik.
                     </div>
                     @endif
-                    <a href="{{ route('logistik.index', $ancaman_id) }}" class="map-action" style="margin-top:10px">📦 Kelola Logistik →</a>
+                    <a href="{{ route('logistik.show', $ancaman_id) }}" class="map-action" style="margin-top:10px">📦 Kelola Logistik →</a>
                 </div>
             </div>
 
-            {{-- Asumsi Dampak + EWS PVMBG --}}
+            {{-- ══════════════════════════════════════════
+                 ASUMSI DAMPAK — tiap item = link ke show
+            ══════════════════════════════════════════ --}}
             <div class="panel">
                 <div class="panel-header">
-                    <div class="panel-title">📊 Asumsi Dampak + EWS</div>
-                    <span class="panel-tag">wilayah_terdampaks · asumsi_dampaks</span>
+                    <div class="panel-title">📊 Asumsi Dampak</div>
+                    <span class="panel-tag">asumsi_dampaks</span>
                 </div>
+
                 <div class="panel-body">
-                    <div class="ews-card">
-                        <div class="ews-dot"></div>
-                        <div>
-                            <div class="ews-title">EWS Aktif — PVMBG ESDM</div>
-                            <div class="ews-sub">Status: {{ strtoupper($ancaman->status) }} · Sirine Aktif · Level IV</div>
-                        </div>
-                    </div>
 
-                    <div class="tab-bar">
-                        <button class="tab-btn active" onclick="switchTab(this,'penduduk')">Penduduk</button>
-                        <button class="tab-btn" onclick="switchTab(this,'fasilitas')">Fasilitas</button>
-                        <button class="tab-btn" onclick="switchTab(this,'asumsi')">Asumsi</button>
-                    </div>
+                    @if($asumsiDampaks->count() > 0)
 
-                    {{-- TAB: Penduduk --}}
-                    <div id="tab-penduduk" class="tab-panel active">
-                        @if($wilayahTerdampaks->count() > 0)
-                        <div class="dampak-row">
-                            <span class="dampak-label">Total Penduduk Terdampak</span>
-                            <span class="dampak-val red">{{ number_format($totalWilayah['jumlah_penduduk']) }}</span>
-                        </div>
-                        <div class="dampak-row">
-                            <span class="dampak-label">Meninggal Dunia</span>
-                            <span class="dampak-val red">{{ number_format($totalWilayah['meninggal']) }}</span>
-                        </div>
-                        <div class="dampak-row">
-                            <span class="dampak-label">Mengungsi</span>
-                            <span class="dampak-val orange">{{ number_format($totalWilayah['mengungsi']) }}</span>
-                        </div>
-                        <div class="dampak-row">
-                            <span class="dampak-label">Hilang</span>
-                            <span class="dampak-val orange">{{ number_format($totalWilayah['hilang']) }}</span>
-                        </div>
-                        <div class="dampak-row">
-                            <span class="dampak-label">Luka Berat</span>
-                            <span class="dampak-val orange">{{ number_format($totalWilayah['luka_berat']) }}</span>
-                        </div>
-                        <div class="dampak-row">
-                            <span class="dampak-label">Luka Sedang</span>
-                            <span class="dampak-val yellow">{{ number_format($totalWilayah['luka_sedang']) }}</span>
-                        </div>
-                        <div class="dampak-row">
-                            <span class="dampak-label">Luka Ringan</span>
-                            <span class="dampak-val yellow">{{ number_format($totalWilayah['luka_ringan']) }}</span>
-                        </div>
-                        @if($totalWilayah['wna_terdampak'] > 0)
-                        <div class="dampak-row">
-                            <span class="dampak-label">WNA Terdampak</span>
-                            <span class="dampak-val amber">{{ number_format($totalWilayah['wna_terdampak']) }}</span>
-                        </div>
-                        @endif
-                        @else
-                        <div class="empty-state">
-                            <div class="icon">👥</div>Belum ada data wilayah terdampak.
-                        </div>
-                        @endif
-                    </div>
-
-                    {{-- TAB: Fasilitas --}}
-                    <div id="tab-fasilitas" class="tab-panel">
-                        @if($fasilitasTerdampaks->count() > 0)
-                        @foreach($fasilitasTerdampaks as $kategori => $items)
-                        @foreach($items as $f)
-                        <div class="dampak-row">
-                            <span class="dampak-label">{{ $f->kategori }} — {{ $f->nama_wilayah }}</span>
-                            <span class="dampak-val orange">{{ number_format($f->jumlah) }} {{ $f->satuan }}</span>
-                        </div>
-                        @endforeach
-                        @endforeach
-                        @else
-                        <div class="empty-state">
-                            <div class="icon">🏥</div>Belum ada data fasilitas terdampak.
-                        </div>
-                        @endif
-                    </div>
-
-                    {{-- TAB: Asumsi --}}
-                    <div id="tab-asumsi" class="tab-panel">
-                        @if($asumsiDampaks->count() > 0)
                         @foreach($asumsiDampaks as $kat => $items)
-                        @foreach($items as $a)
-                        <div class="dampak-row">
-                            <span class="dampak-label">{{ $a->kategori }}</span>
-                            <span class="dampak-val orange" style="font-size:9px;font-family:inherit;font-weight:400;color:var(--text-mid);max-width:60%;text-align:right">{{ $a->deskripsi }}</span>
-                        </div>
-                        @endforeach
-                        @endforeach
-                        @else
-                        <div class="empty-state">
-                            <div class="icon">📊</div>Belum ada data asumsi dampak.
-                        </div>
-                        @endif
-                    </div>
 
-                    <a href="{{ route('wilayah-terdampak.index', $ancaman_id) }}" class="map-action" style="margin-top:8px">📊 Detail Dampak per Wilayah →</a>
+                            {{-- Header kategori --}}
+                            <div style="
+                                font-size:9px;
+                                font-weight:700;
+                                color:var(--text-lo);
+                                text-transform:uppercase;
+                                letter-spacing:1.2px;
+                                font-family:'JetBrains Mono',monospace;
+                                padding:6px 0 5px;
+                                border-bottom:1px solid var(--border);
+                                margin-bottom:5px;
+                                margin-top:10px;
+                            ">
+                                {{ $kat }}
+                            </div>
+
+                            @foreach($items as $i => $a)
+                            {{-- ✅ SETIAP ITEM JADI LINK KE SHOW --}}
+                            <a href="{{ route('asumsi-dampak.show', $a->id) }}"
+                               class="asumsi-item"
+                               title="Klik untuk melihat detail">
+
+                                {{-- Nomor --}}
+                                <div class="asumsi-num">{{ $i + 1 }}</div>
+
+                                {{-- Isi --}}
+                                <div class="asumsi-body">
+                                    <div class="asumsi-kategori">{{ $a->kategori }}</div>
+                                    @if(!empty($a->keterangan))
+                                    <div class="asumsi-keterangan">{{ $a->keterangan }}</div>
+                                    @endif
+                                </div>
+
+                                {{-- Nilai badge --}}
+                                @if(!empty($a->nilai))
+                                <span class="asumsi-nilai">{{ $a->nilai }}</span>
+                                @endif
+
+                                {{-- Arrow hint --}}
+                                <span class="asumsi-arrow">→</span>
+
+                            </a>
+                            @endforeach
+
+                        @endforeach
+
+                    @else
+                        <div class="empty-state">
+                            <div class="icon">📊</div>
+                            Belum ada data asumsi dampak.
+                        </div>
+                    @endif
+
+                    <a href="{{ route('asumsi-dampak.show', $ancaman_id) }}"
+                       class="map-action"
+                       style="margin-top:10px">
+                        Detail Asumsi Dampak →
+                    </a>
+
                 </div>
             </div>
 
             {{-- Operasi Tanggap Darurat --}}
-            <div class="panel">
-                <div class="panel-header">
-                    <div class="panel-title">📈 Operasi Tanggap Darurat</div>
-                    <span class="panel-tag">operasi_tanggap_darurats</span>
-                </div>
-                <div class="panel-body">
-                    <div class="section-label">Fase Operasi (nama_fase · tindakan)</div>
+                        <div class="panel">
+    <div class="panel-header">
+        <div class="panel-title">📈 Operasi Tanggap Darurat</div>
+        <span class="panel-tag">operasi_tanggap_darurats</span>
+    </div>
 
-                    @if($operasiTanggapDarurats->count() > 0)
-                    @foreach($operasiTanggapDarurats as $i => $ops)
-                    <div class="ops-card">
-                        <div class="ops-fase">
-                            {{ ['🚨','🚁','🏕','🔄','✅'][$i % 5] }} {{ $ops->nama_fase }}
-                        </div>
-                        <div class="ops-tindakan">{{ $ops->tindakan }}</div>
-                    </div>
-                    @endforeach
-                    @else
-                    <div class="empty-state">
-                        <div class="icon">📋</div>Belum ada data fase operasi.
-                    </div>
-                    @endif
+    <div class="panel-body">
 
-                    <a href="{{ route('operasi.index', $ancaman_id) }}" class="map-action">
-                        📋 Semua Fase Operasi →
-                    </a>
-                </div>
+        <div class="section-label">Fase Operasi (nama_fase · tindakan)</div>
+
+        @if($OperasiTanggapDaruratFase->count() > 0)
+@foreach($OperasiTanggapDaruratFase as $i => $ops)
+    <a href="{{ route('operasi.show.single', $ops->id) }}"
+       class="ops-card"
+       style="display:block;text-decoration:none;color:inherit;transition:border-color .2s,background .2s;"
+       onmouseenter="this.style.borderColor='#2563eb';this.style.background='#eff6ff'"
+       onmouseleave="this.style.borderColor='';this.style.background=''">
+        <div class="ops-fase">
+            {{ ['🚨','🚁','🏕','🔄','✅'][$i % 5] }} {{ $ops->nama_fase }}
+        </div>
+        <div style="font-size:9px;color:var(--text-lo);margin-top:3px">Klik untuk detail →</div>
+    </a>
+@endforeach
+        @else
+            <div class="empty-state">
+                <div class="icon">📋</div>
+                Belum ada data fase operasi.
             </div>
+        @endif
+
+    </div>
+</div>
 
         </div>
 
-        {{-- ── ROW 4: EVAKUASI + KOMANDO KENDALI + KOMUNIKASI + ALBUM ── --}}
+        {{-- ── ROW 4: EWS + POSKO + KOMUNIKASI + ALBUM ── --}}
         <div class="row-4col">
 
-            {{-- Titik Evakuasi --}}
+            {{-- EWS --}}
             <div class="panel">
                 <div class="panel-header">
-                    <div class="panel-title">🏕 Titik Evakuasi</div>
-                    <span class="panel-tag">titik_evakuasis</span>
+                    <div class="panel-title">🚨 Early Warning System (EWS)</div>
+                    <span class="panel-tag">ews</span>
                 </div>
                 <div class="panel-body">
-                    <a href="{{ route('titik-evakuasi.show', $ancaman_id) }}"
+
+                    <a href="{{ route('peta.index', $ancaman_id) }}"
                        class="map-wrap"
                        style="display:block;text-decoration:none;position:relative">
-                        <div id="mini-evakuasi-map"
-                             style="width:100%;height:185px;border-radius:8px;z-index:1">
-                        </div>
+                        <div id="mini-ews-map" style="width:100%;height:185px;border-radius:8px;z-index:1"></div>
                         <div class="map-overlay" style="pointer-events:none">
                             <div class="map-label">
-                                @if($titikEvakuasis->count() > 0)
-                                    🏕 {{ $titikEvakuasis->count() }} Titik Evakuasi
+                                @if($ews->count() > 0)
+                                    🚨 {{ $ews->count() }} Titik EWS
                                 @else
-                                    🏕 Belum ada data evakuasi
+                                    🚨 Belum ada data EWS
                                 @endif
                             </div>
                         </div>
@@ -1476,44 +1147,42 @@
 
                     <div class="evak-stats">
                         <div class="evak-stat">
-                            <div class="evak-num">{{ $jumlahShelterAktif }}</div>
-                            <div class="evak-label">Shelter Aktif</div>
+                            <div class="evak-num">{{ $ewsAktif }}</div>
+                            <div class="evak-label">EWS Aktif</div>
                         </div>
                         <div class="evak-stat">
-                            <div class="evak-num">
-                                {{ $totalKapasitasEvakuasi >= 1000
-                                    ? number_format($totalKapasitasEvakuasi / 1000, 1) . 'K'
-                                    : $totalKapasitasEvakuasi }}
-                            </div>
-                            <div class="evak-label">Total Kapasitas</div>
+                            <div class="evak-num">{{ $ewsTidakAktif }}</div>
+                            <div class="evak-label">Tidak Aktif</div>
                         </div>
                     </div>
 
-                    @if($titikEvakuasis->count() > 0)
-                    @foreach($titikEvakuasis->take(4) as $evak)
-                    <div class="evak-item">
-                        <span>🏕 {{ $evak->nama_tempat }}</span>
-                        <span class="badge green">{{ number_format($evak->kapasitas) }} Jiwa</span>
-                    </div>
-                    @endforeach
-                    @if($titikEvakuasis->count() > 4)
-                    <div style="font-size:10px;text-align:center;color:#7a3d3d;margin-top:4px">
-                        +{{ $titikEvakuasis->count() - 4 }} lainnya
-                    </div>
-                    @endif
+                    @if($ews->count() > 0)
+                        @foreach($ews->take(4) as $item)
+                        <div class="evak-item">
+                            <span>🚨 {{ $item->nama }}</span>
+                            <span class="badge {{ $item->kondisi == 'aktif' ? 'green' : 'red' }}">
+                                {{ strtoupper($item->kondisi) }}
+                            </span>
+                        </div>
+                        @endforeach
+                        @if($ews->count() > 4)
+                        <div style="font-size:10px;text-align:center;color:#aaa;margin-top:4px">
+                            +{{ $ews->count() - 4 }} lainnya
+                        </div>
+                        @endif
                     @else
-                    <div class="empty-state">
-                        <div class="icon">🏕</div>Belum ada data titik evakuasi.
-                    </div>
+                        <div class="empty-state">
+                            <div class="icon">🚨</div>Belum ada data EWS.
+                        </div>
                     @endif
 
-                    <a href="{{ route('titik-evakuasi.show', $ancaman_id) }}" class="map-action" style="margin-top:8px">
-                        🗺 Buka Peta Interaktif →
+                    <a href="{{ route('peta.index', $ancaman_id) }}" class="map-action" style="margin-top:8px">
+                        🗺 Lihat Peta EWS →
                     </a>
                 </div>
             </div>
 
-            {{-- Komando Kendali (Posko) --}}
+            {{-- Posko Komando --}}
             <div class="panel">
                 <div class="panel-header">
                     <div class="panel-title">🗺 Komando Kendali</div>
@@ -1522,8 +1191,7 @@
                 <div class="panel-body">
                     <a href="{{ route('posko-komando.index', $ancaman_id) }}"
                        style="display:block;text-decoration:none;position:relative">
-                        <div id="mini-posko-map"
-                             style="height:185px;width:100%;border-radius:8px"></div>
+                        <div id="mini-posko-map" style="height:185px;width:100%;border-radius:8px"></div>
                         <div class="map-overlay" style="pointer-events:none">
                             <div class="map-label">
                                 @if($poskoKomandos->count() > 0)
@@ -1537,7 +1205,7 @@
 
                     @if($poskoKomandos->count() > 0)
                     @foreach($poskoKomandos->take(3) as $posko)
-                    <div style="font-size:10px;display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #2a1010">
+                    <div style="font-size:10px;display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #fecaca">
                         <span>{{ $posko->nama_posko }}</span>
                         <span class="badge gray">{{ $posko->jenis_posko }}</span>
                     </div>
@@ -1584,7 +1252,7 @@
                         <div class="icon">📡</div>Belum ada data jaringan komunikasi.
                     </div>
                     @endif
-                    <a href="{{ route('jaringan_komunikasi.index', $ancaman_id) }}" class="map-action" style="margin-top:8px">📡 Detail Komunikasi →</a>
+                    <a href="{{ route('jaringan_komunikasi.show', $ancaman_id) }}" class="map-action" style="margin-top:8px">📡 Detail Komunikasi →</a>
                 </div>
             </div>
 
@@ -1619,7 +1287,9 @@
                         <div class="icon">🖼</div>Belum ada album peta.<br>Upload di menu Album Peta.
                     </div>
                     @endif
-                    <a href="{{ route('album-peta.index', $ancaman_id) }}" class="map-action" style="margin-top:8px">🖼 Kelola Album Peta →</a>
+                    <a href="{{ route('album-peta.show', $albumPetas->first()->id) }}" class="map-action" style="margin-top:8px">
+                        🖼 Kelola Album Peta →
+                    </a>
                 </div>
             </div>
 
@@ -1627,38 +1297,48 @@
 
     </div>{{-- end dash-body --}}
 
-    <!-- CUSTOM MODAL ANCAMAN GUNUNG API -->
-<div class="custom-modal-backdrop" id="modalAncaman">
-    <div class="custom-modal-dialog">
-
-        <div class="custom-modal-header">
-            <div class="custom-modal-title">🌋 Pilih Ancaman Gunung Api</div>
-            <button class="custom-modal-close" onclick="tutupModal()">✕</button>
-        </div>
-
-        <div class="custom-modal-body">
-            <input type="text"
-                   id="searchAncaman"
-                   placeholder="🔍 Cari ancaman...">
-
-            <div id="listAncaman">
-                @foreach($semuaAncaman as $item)
-                <a href="{{ route('dashboard.gunung_marapi', $item->id) }}"
-                   class="ancaman-item">
-                    <div>
-                        <div style="font-weight:700;font-size:12px">{{ $item->nama_ancaman }}</div>
-                        <small style="color:#c4a09a;font-size:10px">{{ $item->bencana->nama_bencana }}</small>
-                    </div>
-                    <span class="badge {{ $item->status === 'darurat' ? 'red' : ($item->status === 'siaga' ? 'orange' : 'green') }}">
-                        {{ strtoupper($item->status) }}
-                    </span>
-                </a>
-                @endforeach
+    <!-- MODAL ANCAMAN GUNUNG API -->
+    <div class="custom-modal-backdrop" id="modalAncaman">
+        <div class="custom-modal-dialog">
+            <div class="custom-modal-header">
+                <div class="custom-modal-title">🌋 Pilih Ancaman Gunung Api</div>
+                <button class="custom-modal-close" onclick="tutupModal()">✕</button>
+            </div>
+            <div class="custom-modal-body">
+                <input type="text" id="searchAncaman" placeholder="🔍 Cari ancaman...">
+                <div id="listAncaman">
+                    @foreach($semuaAncaman as $item)
+                    <a href="{{ route('dashboard.gunung_marapi', $item->id) }}" class="ancaman-item">
+                        <div>
+                            <div style="font-weight:700;font-size:12px">{{ $item->nama_ancaman }}</div>
+                            <small style="color:#c4a09a;font-size:10px">{{ $item->bencana->nama_bencana }}</small>
+                        </div>
+                        <span class="badge {{ $item->status === 'darurat' ? 'red' : ($item->status === 'siaga' ? 'orange' : 'green') }}">
+                            {{ strtoupper($item->status) }}
+                        </span>
+                    </a>
+                    @endforeach
+                </div>
             </div>
         </div>
-
     </div>
-</div>
+
+    {{-- MODAL PREVIEW FOTO KOMANDO --}}
+    <div id="modalFotoKomando" style="
+        display:none; position:fixed; inset:0; z-index:9999;
+        background:rgba(15,23,42,.35); backdrop-filter:blur(8px);
+        align-items:center; justify-content:center;
+    " onclick="this.style.display='none'">
+        <div style="max-width:680px;width:90%;text-align:center" onclick="event.stopPropagation()">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <div id="fotoKomandoLabel" style="font-size:13px;font-weight:700;color:#dc2626"></div>
+                <button onclick="document.getElementById('modalFotoKomando').style.display='none'"
+                    style="background:#fff7ed;border:1px solid #fecaca;color:#ea580c;width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:16px">✕</button>
+            </div>
+            <img id="fotoKomandoImg" src="" alt=""
+                style="max-width:100%;max-height:75vh;border-radius:10px;border:1px solid #fecaca;object-fit:contain">
+        </div>
+    </div>
 
     <script>
         // ── Clock ──
@@ -1675,27 +1355,15 @@
             setTimeout(tick, 1000);
         })();
 
-        // ── Tabs ──
-        function switchTab(btn, panel) {
-            const body = btn.closest('.panel-body');
-            body.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            body.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-            btn.classList.add('active');
-            const el = document.getElementById('tab-' + panel);
-            if (el) el.classList.add('active');
-        }
-
         // ── Mini Map: Peta Rawan ──
         const miniMap = L.map('mini-map', {
-            zoomControl: false, attributionControl: false,
-            dragging: false, scrollWheelZoom: false,
-            doubleClickZoom: false, boxZoom: false,
-            keyboard: false, tap: false, touchZoom: false
-        }).setView([-0.3816, 100.4728], 10); // Gunung Marapi, Sumbar
+            zoomControl:false, attributionControl:false,
+            dragging:false, scrollWheelZoom:false,
+            doubleClickZoom:false, boxZoom:false,
+            keyboard:false, tap:false, touchZoom:false
+        }).setView([-0.3816, 100.4728], 10);
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: ''
-        }).addTo(miniMap);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'' }).addTo(miniMap);
 
         @foreach($petaRawans->flatten() as $titik)
         @php
@@ -1711,9 +1379,7 @@
         // ── Mini Map: Evakuasi ──
         document.addEventListener("DOMContentLoaded", function () {
             var mapEvak = L.map('mini-evakuasi-map').setView([-0.3816, 100.4728], 10);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(mapEvak);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapEvak);
 
             @foreach($titikEvakuasis as $evak)
             @if($evak->latitude && $evak->longitude)
@@ -1724,21 +1390,19 @@
             @endforeach
         });
 
-        // ── Mini Map: Posko Komando ──
+        // ── Mini Map: Posko ──
         document.addEventListener("DOMContentLoaded", function () {
             var mapPosko = L.map('mini-posko-map').setView([-0.3816, 100.4728], 10);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(mapPosko);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapPosko);
 
             var poskoIcon = L.icon({
-                iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684809.png',
-                iconSize: [38,38], iconAnchor: [19,38], popupAnchor: [0,-30]
+                iconUrl:'https://cdn-icons-png.flaticon.com/512/684/684809.png',
+                iconSize:[38,38], iconAnchor:[19,38], popupAnchor:[0,-30]
             });
 
             @foreach($poskoKomandos as $posko)
             @if($posko->latitude && $posko->longitude)
-            L.marker([{{ $posko->latitude }}, {{ $posko->longitude }}], { icon: poskoIcon })
+            L.marker([{{ $posko->latitude }}, {{ $posko->longitude }}], { icon:poskoIcon })
                 .addTo(mapPosko)
                 .bindPopup(`
                     <div style="min-width:200px">
@@ -1755,34 +1419,61 @@
             @endforeach
         });
 
+        // ── Mini Map: EWS ──
+        document.addEventListener("DOMContentLoaded", function () {
+            var mapEws = L.map('mini-ews-map', {
+                zoomControl:false, attributionControl:false
+            }).setView([-0.3816, 100.4728], 10);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapEws);
+
+            var ewsIcon = L.icon({
+                iconUrl:'https://cdn-icons-png.flaticon.com/512/564/564619.png',
+                iconSize:[25, 25]
+            });
+
+            @foreach($ews as $item)
+            @if($item->lintang && $item->bujur)
+            L.marker([{{ $item->lintang }}, {{ $item->bujur }}], { icon:ewsIcon }).addTo(mapEws);
+            @endif
+            @endforeach
+        });
+
         // ── Modal Ancaman ──
-function bukaModal() {
-    document.getElementById('modalAncaman').classList.add('show');
-    document.body.style.overflow = 'hidden';
-}
+        function bukaModal() {
+            document.getElementById('modalAncaman').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
 
-function tutupModal() {
-    document.getElementById('modalAncaman').classList.remove('show');
-    document.body.style.overflow = '';
-}
+        function tutupModal() {
+            document.getElementById('modalAncaman').classList.remove('show');
+            document.body.style.overflow = '';
+        }
 
-// Tutup saat klik backdrop (di luar dialog)
-document.getElementById('modalAncaman').addEventListener('click', function(e) {
-    if (e.target === this) tutupModal();
-});
+        document.getElementById('modalAncaman').addEventListener('click', function(e) {
+            if (e.target === this) tutupModal();
+        });
 
-// Tutup dengan tombol Escape
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') tutupModal();
-});
+        document.getElementById('searchAncaman').addEventListener('keyup', function () {
+            const value = this.value.toLowerCase();
+            document.querySelectorAll('.ancaman-item').forEach(item => {
+                item.style.display = item.innerText.toLowerCase().includes(value) ? 'flex' : 'none';
+            });
+        });
 
-// Pencarian real-time
-document.getElementById('searchAncaman').addEventListener('keyup', function () {
-    const value = this.value.toLowerCase();
-    document.querySelectorAll('.ancaman-item').forEach(item => {
-        item.style.display = item.innerText.toLowerCase().includes(value) ? 'flex' : 'none';
-    });
-});
+        // ── Foto Komando Modal ──
+        function bukaFotoKomando(src, nama) {
+            document.getElementById('fotoKomandoImg').src = src;
+            document.getElementById('fotoKomandoLabel').textContent = '📸 ' + nama;
+            document.getElementById('modalFotoKomando').style.display = 'flex';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('modalFotoKomando').style.display = 'none';
+                tutupModal();
+            }
+        });
     </script>
 </body>
 </html>

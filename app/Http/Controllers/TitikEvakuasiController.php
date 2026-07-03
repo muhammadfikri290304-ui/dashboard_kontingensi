@@ -11,12 +11,12 @@ class TitikEvakuasiController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $data = TitikEvakuasi::with('ancaman')->latest()->get();
+public function index()
+{
+    $titikEvakuasi = TitikEvakuasi::with('ancaman.bencana')->get();
 
-        return view('titik_evakuasi.index', compact('data'));
-    }
+    return view('titik_evakuasi.index', compact('titikEvakuasi'));
+}
 
     /**
      * Show the form for creating a new resource.

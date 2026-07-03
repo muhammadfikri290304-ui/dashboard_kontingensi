@@ -10,18 +10,12 @@ return new class extends Migration
     {
         Schema::create('jaringan_komunikasis', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('ancaman_id')
-                ->constrained('ancamans')
-                ->onDelete('cascade');
-
+            $table->foreignId('ancaman_id')->constrained('ancamans')->cascadeOnDelete();
             $table->string('nama_instansi');
             $table->string('jenis_komunikasi');
             $table->string('frekuensi')->nullable();
             $table->string('kontak')->nullable();
-
             $table->text('keterangan')->nullable();
-
             $table->timestamps();
         });
     }

@@ -45,7 +45,7 @@
 
             <tbody>
 
-                @foreach($data as $item)
+                @foreach($titikEvakuasi as $item)
 
                     <tr>
 

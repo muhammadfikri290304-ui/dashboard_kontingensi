@@ -10,25 +10,31 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --ocean: #0a1628;
-            --ocean-mid: #0d2040;
-            --ocean-hi: #1e4976;
-            --ocean-glow: #38bdf8;
-            --lava: #140909;
-            --lava-mid: #3b0f0f;
-            --lava-hi: #991b1b;
-            --lava-glow: #f97316;
-            --white: #f0f4f8;
-            --white-dim: rgba(240,244,248,0.6);
-            --white-ghost: rgba(240,244,248,0.12);
+            /* Tsunami — putih, oranye & biru */
+            --ocean: #f0f9ff;
+            --ocean-mid: #e0f2fe;
+            --ocean-hi: #bae6fd;
+            --ocean-glow: #2563eb;
+            --ocean-orange: #f97316;
+            /* Gunung Marapi — putih, oranye & merah */
+            --lava: #fff7ed;
+            --lava-mid: #ffedd5;
+            --lava-hi: #fed7aa;
+            --lava-glow: #ea580c;
+            --lava-red: #dc2626;
+            --text-dark: #0f172a;
+            --text-mid: #475569;
+            --white: #ffffff;
+            --white-dim: rgba(15,23,42,0.65);
+            --white-ghost: rgba(15,23,42,0.08);
         }
 
         html, body { height: 100%; overflow: hidden; }
 
         body {
             font-family: 'Syne', sans-serif;
-            background: #060c14;
-            color: var(--white);
+            background: #ffffff;
+            color: var(--text-dark);
             cursor: none;
         }
 
@@ -41,8 +47,7 @@
             pointer-events: none;
             z-index: 9999;
             transition: transform 0.1s, background 0.3s;
-            mix-blend-mode: difference;
-            background: #fff;
+            background: #2563eb;
             transform: translate(-50%, -50%);
         }
 
@@ -51,7 +56,7 @@
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.4);
+            border: 1px solid rgba(37,99,235,0.35);
             pointer-events: none;
             z-index: 9998;
             transition: transform 0.18s cubic-bezier(.25,.46,.45,.94), width 0.3s, height 0.3s, border-color 0.3s;
@@ -82,10 +87,10 @@
             height: 100%;
             background: linear-gradient(180deg,
                 transparent 0%,
-                rgba(255,255,255,0.15) 15%,
-                rgba(255,255,255,0.5) 40%,
-                rgba(255,255,255,0.5) 60%,
-                rgba(255,255,255,0.15) 85%,
+                rgba(15,23,42,0.08) 15%,
+                rgba(15,23,42,0.18) 40%,
+                rgba(15,23,42,0.18) 60%,
+                rgba(15,23,42,0.08) 85%,
                 transparent 100%);
         }
 
@@ -97,15 +102,15 @@
             width: 56px;
             height: 56px;
             border-radius: 50%;
-            background: #0b1220;
-            border: 1.5px solid rgba(255,255,255,0.25);
+            background: #ffffff;
+            border: 1.5px solid rgba(15,23,42,0.12);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'JetBrains Mono', monospace;
             font-size: 9px;
             font-weight: 500;
-            color: rgba(255,255,255,0.5);
+            color: rgba(15,23,42,0.45);
             letter-spacing: 1px;
             text-align: center;
             line-height: 1.3;
@@ -151,8 +156,8 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+                linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
             background-size: 44px 44px;
         }
 
@@ -161,14 +166,14 @@
             inset: 0;
             background: radial-gradient(ellipse at 30% 50%,
                 transparent 20%,
-                rgba(6,12,20,0.7) 100%);
+                rgba(240,249,255,0.6) 100%);
         }
 
         /* depth rings */
         .ocean-ring {
             position: absolute;
             border-radius: 50%;
-            border: 1px solid rgba(56,189,248,0.08);
+            border: 1px solid rgba(37,99,235,0.12);
             animation: ring-expand 6s ease-out infinite;
         }
 
@@ -205,7 +210,7 @@
             transform: translateX(-50%);
             width: 500px;
             height: 300px;
-            background: radial-gradient(ellipse, rgba(249,115,22,0.25) 0%, transparent 70%);
+            background: radial-gradient(ellipse, rgba(234,88,12,0.18) 0%, transparent 70%);
             animation: lava-breathe 4s ease-in-out infinite;
         }
 
@@ -223,8 +228,8 @@
             height: 0;
             border-left: 220px solid transparent;
             border-right: 220px solid transparent;
-            border-bottom: 280px solid #1a0a0a;
-            filter: drop-shadow(0 0 30px rgba(249,115,22,0.15));
+            border-bottom: 280px solid #fed7aa;
+            filter: drop-shadow(0 0 30px rgba(234,88,12,0.2));
         }
 
         .volcano-crater {
@@ -234,9 +239,9 @@
             transform: translateX(-50%);
             width: 60px;
             height: 20px;
-            background: #2a0d0d;
+            background: #fecaca;
             border-radius: 50%;
-            box-shadow: 0 0 20px rgba(249,115,22,0.4), inset 0 4px 8px rgba(0,0,0,0.8);
+            box-shadow: 0 0 20px rgba(234,88,12,0.35), inset 0 4px 8px rgba(220,38,38,0.15);
         }
 
         /* ash particles */
@@ -270,8 +275,8 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(249,115,22,0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(249,115,22,0.04) 1px, transparent 1px);
+                linear-gradient(rgba(234,88,12,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(220,38,38,0.05) 1px, transparent 1px);
             background-size: 44px 44px;
         }
 
@@ -280,7 +285,7 @@
             inset: 0;
             background: radial-gradient(ellipse at 70% 50%,
                 transparent 20%,
-                rgba(20,9,9,0.75) 100%);
+                rgba(255,247,237,0.65) 100%);
         }
 
         /* ── CONTENT ── */
@@ -352,14 +357,14 @@
         }
 
         .panel-ocean .panel-title {
-            color: #e0f2fe;
-            text-shadow: 0 0 60px rgba(56,189,248,0.3);
+            color: #1e3a8a;
+            text-shadow: 0 0 40px rgba(37,99,235,0.15);
             animation-delay: 0.6s;
         }
 
         .panel-volcano .panel-title {
-            color: #fff1f0;
-            text-shadow: 0 0 60px rgba(249,115,22,0.3);
+            color: #9a3412;
+            text-shadow: 0 0 40px rgba(234,88,12,0.15);
             animation-delay: 0.8s;
         }
 
@@ -373,8 +378,8 @@
             animation: fade-up 0.8s ease forwards;
         }
 
-        .panel-ocean .panel-desc { color: rgba(186,230,255,0.7); animation-delay: 0.7s; }
-        .panel-volcano .panel-desc { color: rgba(255,210,180,0.7); animation-delay: 0.9s; }
+        .panel-ocean .panel-desc { color: rgba(30,58,138,0.75); animation-delay: 0.7s; }
+        .panel-volcano .panel-desc { color: rgba(154,52,18,0.75); animation-delay: 0.9s; }
 
         /* ── STATS ROW ── */
         .panel-stats {
@@ -408,13 +413,13 @@
             font-size: 9px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            color: rgba(255,255,255,0.35);
+            color: rgba(15,23,42,0.45);
             font-family: 'JetBrains Mono', monospace;
         }
 
         .stat-divider {
             width: 1px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(15,23,42,0.1);
             align-self: stretch;
         }
 
@@ -451,26 +456,26 @@
         .btn-enter:hover { transform: translateY(-2px); }
 
         .btn-ocean {
-            background: rgba(14,42,80,0.6);
-            border: 1px solid rgba(56,189,248,0.35);
-            color: #7dd3fc;
-            box-shadow: 0 0 0 0 rgba(56,189,248,0.2), inset 0 1px 0 rgba(56,189,248,0.1);
+            background: rgba(255,255,255,0.85);
+            border: 1px solid rgba(37,99,235,0.35);
+            color: #2563eb;
+            box-shadow: 0 4px 20px rgba(37,99,235,0.12), inset 0 1px 0 rgba(255,255,255,0.8);
             animation-delay: 0.85s;
         }
 
-        .btn-ocean::before { background: rgba(56,189,248,0.08); }
-        .btn-ocean:hover { box-shadow: 0 8px 32px rgba(56,189,248,0.25), inset 0 1px 0 rgba(56,189,248,0.2); border-color: rgba(56,189,248,0.6); color: #e0f2fe; }
+        .btn-ocean::before { background: rgba(37,99,235,0.06); }
+        .btn-ocean:hover { box-shadow: 0 8px 32px rgba(37,99,235,0.2), inset 0 1px 0 rgba(255,255,255,0.9); border-color: rgba(37,99,235,0.55); color: #1d4ed8; }
 
         .btn-lava {
-            background: rgba(80,14,14,0.6);
-            border: 1px solid rgba(249,115,22,0.35);
-            color: #fb923c;
-            box-shadow: 0 0 0 0 rgba(249,115,22,0.2), inset 0 1px 0 rgba(249,115,22,0.1);
+            background: rgba(255,255,255,0.85);
+            border: 1px solid rgba(234,88,12,0.35);
+            color: #ea580c;
+            box-shadow: 0 4px 20px rgba(234,88,12,0.12), inset 0 1px 0 rgba(255,255,255,0.8);
             animation-delay: 1.05s;
         }
 
-        .btn-lava::before { background: rgba(249,115,22,0.08); }
-        .btn-lava:hover { box-shadow: 0 8px 32px rgba(249,115,22,0.25), inset 0 1px 0 rgba(249,115,22,0.2); border-color: rgba(249,115,22,0.6); color: #fed7aa; }
+        .btn-lava::before { background: rgba(234,88,12,0.06); }
+        .btn-lava:hover { box-shadow: 0 8px 32px rgba(234,88,12,0.2), inset 0 1px 0 rgba(255,255,255,0.9); border-color: rgba(234,88,12,0.55); color: #c2410c; }
 
         .btn-arrow {
             font-size: 16px;
@@ -506,9 +511,9 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(15,23,42,0.08);
             backdrop-filter: blur(8px);
-            background: rgba(6,12,20,0.5);
+            background: rgba(255,255,255,0.75);
         }
 
         .header-logo {
@@ -533,13 +538,13 @@
             font-family: 'Bebas Neue', sans-serif;
             font-size: 22px;
             letter-spacing: 3px;
-            color: rgba(255,255,255,0.9);
+            color: #0f172a;
         }
 
         .logo-sub {
             font-family: 'JetBrains Mono', monospace;
             font-size: 9px;
-            color: rgba(255,255,255,0.3);
+            color: rgba(15,23,42,0.45);
             letter-spacing: 2px;
             margin-top: 1px;
         }
@@ -553,11 +558,11 @@
         .meta-item {
             font-family: 'JetBrains Mono', monospace;
             font-size: 10px;
-            color: rgba(255,255,255,0.3);
+            color: rgba(15,23,42,0.45);
             letter-spacing: 1px;
         }
 
-        .meta-item span { color: rgba(255,255,255,0.6); }
+        .meta-item span { color: rgba(15,23,42,0.75); }
 
         .status-live {
             display: flex;
@@ -588,15 +593,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(15,23,42,0.08);
             backdrop-filter: blur(8px);
-            background: rgba(6,12,20,0.4);
+            background: rgba(255,255,255,0.75);
         }
 
         .bottom-hint {
             font-family: 'JetBrains Mono', monospace;
             font-size: 9px;
-            color: rgba(255,255,255,0.2);
+            color: rgba(15,23,42,0.4);
             letter-spacing: 1.5px;
             text-transform: uppercase;
         }
@@ -604,7 +609,7 @@
         .bottom-clock {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
-            color: rgba(255,255,255,0.3);
+            color: rgba(15,23,42,0.55);
         }
 
         /* ── ANIMATIONS ── */
@@ -625,6 +630,308 @@
             transition: opacity 0.3s;
         }
 
+        /* ── ABOUT MODAL ── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(.25,.46,.45,.94);
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-box {
+    width: 680px;
+    max-width: calc(100vw - 48px);
+    max-height: calc(100vh - 80px);
+    background: #ffffff;
+    border: 1px solid rgba(15,23,42,0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(24px) scale(0.97);
+    transition: transform 0.35s cubic-bezier(.25,.46,.45,.94);
+}
+
+.modal-overlay.open .modal-box {
+    transform: translateY(0) scale(1);
+}
+
+.modal-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.modal-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.modal-logo-wrap {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.modal-header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.modal-header-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(15,23,42,0.45);
+    letter-spacing: 2px;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none;
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+}
+
+.modal-close:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.modal-body {
+    overflow-y: auto;
+    padding: 24px 28px 28px;
+    flex: 1;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+/* About BPBD section */
+.about-bpbd {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(37,99,235,0.85);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+}
+
+.bpbd-desc {
+    font-size: 13px;
+    line-height: 1.75;
+    color: rgba(51,65,85,0.85);
+}
+
+/* Info pills row */
+.bpbd-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.bpbd-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #f0f9ff;
+    border: 1px solid #bfdbfe;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(30,58,138,0.75);
+    letter-spacing: 0.5px;
+}
+
+.pill-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(56,189,248,0.7);
+    flex-shrink: 0;
+}
+
+/* Divider */
+.modal-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin: 24px 0;
+}
+
+/* Team grid */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.team-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 14px 12px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.team-card:hover {
+    background: #f0f9ff;
+    border-color: rgba(37,99,235,0.25);
+}
+
+.team-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: rgba(56,189,248,0.9);
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.2);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.team-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+    margin-bottom: 3px;
+}
+
+.team-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: rgba(15,23,42,0.45);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+/* Footer note */
+.modal-footer-note {
+    margin-top: 24px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(56,189,248,0.05);
+    border: 1px solid rgba(56,189,248,0.12);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: rgba(56,189,248,0.6);
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* About button in header */
+.btn-about {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border-radius: 7px;
+    background: #f8fafc;
+    border: 1px solid rgba(15,23,42,0.12);
+    color: rgba(15,23,42,0.65);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-about:hover {
+    background: #eff6ff;
+    border-color: rgba(37,99,235,0.35);
+    color: #2563eb;
+}
+
+.btn-about-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.btn-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border-radius: 7px;
+    background: #eff6ff;
+    border: 1px solid rgba(37,99,235,0.35);
+    color: #2563eb;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.25s ease;
+}
+
+.btn-login:hover {
+    background: #dbeafe;
+    border-color: rgba(37,99,235,0.55);
+    color: #1d4ed8;
+    box-shadow: 0 0 12px rgba(37,99,235,0.15);
+}
+
+.btn-login-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
         .panel-ocean::after { background: linear-gradient(90deg, transparent, var(--ocean-glow), transparent); }
         .panel-volcano::after { background: linear-gradient(90deg, transparent, var(--lava-glow), transparent); }
         .panel:hover::after { opacity: 1; }
@@ -638,21 +945,26 @@
 
     <!-- Header Bar -->
     <div class="header-bar">
-        <div class="header-logo">
-            <div class="logo-mark">🛡</div>
-            <div>
-                <div class="logo-text">SIGAB</div>
-                <div class="logo-sub">Sistem Informasi Kebencanaan</div>
-            </div>
-        </div>
-        <div class="header-meta">
-            <div class="meta-item">VERSI <span>2.1.0</span></div>
-            <div class="meta-item">BMKG / PVMBG / BNPB</div>
-            <div class="status-live">
-                <div class="live-dot"></div>
-                SISTEM AKTIF
-            </div>
-        </div>
+<div class="header-logo">
+    <img src="{{ asset('asset/img/bpbd.png') }}" alt="Logo 1" style="height:36px;width:auto;object-fit:contain;">
+    <img src="{{ asset('asset/img/Sumatera.png') }}" alt="Logo 2" style="height:36px;width:auto;object-fit:contain;">
+    <div style="width:1px;height:28px;background:rgba(15,23,42,0.12);margin:0 4px;"></div>
+</div>
+<div class="header-meta">
+    <div class="status-live">
+        <div class="live-dot"></div>
+        SISTEM AKTIF
+    </div>
+
+
+
+    <button class="btn-about" id="btn-about" onclick="document.getElementById('modal-about').classList.add('open')">
+        <span class="btn-about-dot"></span>
+        ABOUT
+    </button>
+
+
+</div>
     </div>
 
     <!-- Split Layout -->
@@ -690,30 +1002,13 @@
             <!-- Content -->
             <div class="panel-content">
                 <div class="panel-tag">
-                    <div class="tag-dot"></div>
-                    InaTEWS · BMKG · Level IV
                 </div>
-                <div class="panel-emoji">🌊</div>
+                <div class="panel-emoji"></div>
                 <div class="panel-title">RENCANA<br>KONTINGENSI<br>TSUNAMI</div>
                 <div class="panel-desc">
                     Sistem pemantauan dan rencana operasional tanggap darurat bencana tsunami berbasis data real-time InaTEWS BMKG.
                 </div>
-                <div class="panel-stats">
-                    <div class="stat-pill">
-                        <div class="stat-num">4</div>
-                        <div class="stat-lbl">Zona KRB</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-pill">
-                        <div class="stat-num">24/7</div>
-                        <div class="stat-lbl">Pemantauan</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-pill">
-                        <div class="stat-num">EWS</div>
-                        <div class="stat-lbl">Aktif</div>
-                    </div>
-                </div>
+                
                 <a href="{{ route('dashboard.tsunami') }}" class="btn-enter btn-ocean">
                     Masuk Dashboard
                     <span class="btn-arrow">→</span>
@@ -759,30 +1054,13 @@
             <!-- Content -->
             <div class="panel-content">
                 <div class="panel-tag">
-                    <div class="tag-dot"></div>
-                    PVMBG · ESDM · Level IV
                 </div>
-                <div class="panel-emoji">🌋</div>
+                <div class="panel-emoji"></div>
                 <div class="panel-title">RENCANA<br>KONTINGENSI<br>GUNUNG MARAPI</div>
                 <div class="panel-desc">
                     Pemantauan aktivitas vulkanik dan sistem operasional tanggap darurat erupsi Gunung Marapi berbasis data PVMBG ESDM.
                 </div>
-                <div class="panel-stats">
-                    <div class="stat-pill">
-                        <div class="stat-num">KRB III</div>
-                        <div class="stat-lbl">Level Risiko</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-pill">
-                        <div class="stat-num">3 km</div>
-                        <div class="stat-lbl">Radius Bahaya</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-pill">
-                        <div class="stat-num">SIAGA</div>
-                        <div class="stat-lbl">Status Gunapi</div>
-                    </div>
-                </div>
+              
                 <a href="{{ route('dashboard.gunung_marapi') }}" class="btn-enter btn-lava">
                     Masuk Dashboard
                     <span class="btn-arrow">→</span>
@@ -791,6 +1069,89 @@
         </div>
 
     </div><!-- end split-wrap -->
+
+    <!-- ── ABOUT MODAL ── -->
+<div class="modal-overlay" id="modal-about">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-logo-wrap">
+                    <img src="{{ asset('asset/img/bpbd.png') }}" alt="BPBD" style="height:32px;width:auto;object-fit:contain;">
+                    <img src="{{ asset('asset/img/Sumatera.png') }}" alt="Sumbar" style="height:32px;width:auto;object-fit:contain;">
+                </div>
+                <div>
+                    <div class="modal-header-title">BPBD SUMBAR</div>
+                    <div class="modal-header-sub">Badan Penanggulangan Bencana Daerah · Sumatera Barat</div>
+                </div>
+            </div>
+            <button class="modal-close" onclick="document.getElementById('modal-about').classList.remove('open')" title="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <!-- Tentang BPBD -->
+            <div class="about-bpbd">
+                <div class="section-label">Tentang Instansi</div>
+                <p class="bpbd-desc">
+                    Badan Penanggulangan Bencana Daerah (BPBD) Provinsi Sumatera Barat adalah lembaga pemerintah daerah yang bertugas mengoordinasikan, memfasilitasi, dan menyelenggarakan penanggulangan bencana secara terpadu, mencakup pra bencana, saat tanggap darurat, hingga pasca bencana di wilayah Sumatera Barat.
+                </p>
+                <p class="bpbd-desc" style="margin-top:10px;">
+                    Sistem SIGAB (Sistem Informasi Kebencanaan) ini dikembangkan sebagai platform terintegrasi untuk memantau potensi bencana tsunami dan aktivitas vulkanik Gunung Marapi secara real-time, mendukung pengambilan keputusan cepat dan efektif dalam situasi darurat.
+                </p>
+                <div class="bpbd-pills">
+                    <div class="bpbd-pill"><span class="pill-dot"></span>Prov. Sumatera Barat</div>
+                    <div class="bpbd-pill"><span class="pill-dot"></span>BMKG · PVMBG · BNPB</div>
+                    <div class="bpbd-pill"><span class="pill-dot"></span>InaTEWS Real-time</div>
+                    <div class="bpbd-pill"><span class="pill-dot"></span>Renkon Tsunami & Marapi</div>
+                    <div class="bpbd-pill"><span class="pill-dot"></span>24/7 Monitoring</div>
+                </div>
+            </div>
+
+            <div class="modal-divider"></div>
+
+             <!-- Tim Pengembang-->
+            <div class="section-label">Tim Pengembang</div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">MF</div>
+                    <div class="team-name">Muhammad Fikri</div>
+                    <div class="team-role">STMIK-AMIK Jayanusa</div>
+                </div>
+                <div class="team-card">
+                   <div class="team-avatar">FA</div>
+                    <div class="team-name">Fadhiil Al Habib</div>
+                    <div class="team-role">STMIK-AMIK Jayanusa</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">AA</div>
+                    <div class="team-name">Adittya Alyandra</div>
+                    <div class="team-role">STMIK-AMIK Jayanusa</div>
+                </div>
+          </div>
+
+            <!-- Tim Data Analyst-->
+            <div class="section-label">Tim Data Analyst</div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">WS</div>
+                    <div class="team-name">Widya Safitri</div>
+                    <div class="team-role">STMIK-AMIK Jayanusa</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">DR</div>
+                    <div class="team-name">Dianada Ramadani</div>
+                    <div class="team-role">STMIK-AMIK Jayanusa</div>
+                </div>
+            </div>  
+
+
+           
+            <div class="modal-footer-note">
+                SIGAB v2.1.0 · © 2026 BPBD Provinsi Sumatera Barat · Hak Cipta Dilindungi
+            </div>
+        </div>
+    </div>
+</div>
 
     <!-- Bottom Bar -->
     <div class="bottom-bar">
@@ -847,6 +1208,14 @@
                 `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())} WIB`;
             setTimeout(tick, 1000);
         })();
+
+        document.getElementById('modal-about').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.getElementById('modal-about').classList.remove('open');
+});
     </script>
 </body>
 </html>

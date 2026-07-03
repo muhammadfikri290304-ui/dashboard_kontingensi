@@ -12,9 +12,7 @@
 
     <div class="card-body">
 
-       <form action="{{ route('album-peta.store', $ancaman_id) }}"
-            method="POST"
-            id="formSimpan">
+<form action="{{ route('peta-rawan.store') }}" method="POST" id="formSimpan">
 
             @csrf
 

@@ -94,16 +94,14 @@
 
                         <td>
 
-                          <a href="{{ route('album-peta.edit', ['ancaman_id' => $item->ancaman_id, 'id' => $item->id]) }}"
-    class="btn btn-warning btn-sm">
-
+<a href="{{ route('album-peta.edit', $item->id) }}"
+   class="btn btn-warning btn-sm">
     <i class="fas fa-edit"></i>
-
 </a>
 
-                       <form action="{{ route('album-peta.destroy', ['ancaman_id' => $item->ancaman_id, 'id' => $item->id]) }}"
-    method="POST"
-    class="d-inline formDelete">
+<form action="{{ route('album-peta.destroy', $item->id) }}"
+      method="POST"
+      class="d-inline formDelete">
 
     @csrf
     @method('DELETE')

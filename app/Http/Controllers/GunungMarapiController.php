@@ -14,10 +14,11 @@ use App\Models\StrukturKomando;
 use App\Models\PoskoKomando;
 use App\Models\TitikEvakuasi;
 use App\Models\JaringanKomunikasi;
-use App\Models\OperasiTanggapDarurat;
+use App\Models\OperasiTanggapDaruratFase;
 use App\Models\PetaRawan;
 use App\Models\AlbumPeta;
 use App\Models\Dokumen;
+use App\Models\Ews;
 
 class GunungMarapiController extends Controller
 {
@@ -82,6 +83,16 @@ class GunungMarapiController extends Controller
             ->where('status', 'aktif')
             ->get();
 
+             $ews = Ews::where('ancaman_id', $ancaman_id)->get();
+
+$ewsAktif = Ews::where('ancaman_id', $ancaman_id)
+    ->where('kondisi', 'Aktif')
+    ->count();
+
+$ewsTidakAktif = Ews::where('ancaman_id', $ancaman_id)
+    ->where('kondisi', 'Tidak Aktif')
+    ->count();
+
         $totalKapasitasEvakuasi = $titikEvakuasis->sum('kapasitas');
         $jumlahShelterAktif     = $titikEvakuasis->count();
 
@@ -89,7 +100,7 @@ class GunungMarapiController extends Controller
         $jaringanKomunikasis = JaringanKomunikasi::where('ancaman_id', $ancaman_id)->get();
 
         // ── Operasi Tanggap Darurat ──
-        $operasiTanggapDarurats = OperasiTanggapDarurat::where('ancaman_id', $ancaman_id)->get();
+        $OperasiTanggapDaruratFase = OperasiTanggapDaruratFase::where('ancaman_id', $ancaman_id)->get();
 
         // ── Peta Rawan ──
         $petaRawans = PetaRawan::where('ancaman_id', $ancaman_id)
@@ -120,15 +131,18 @@ class GunungMarapiController extends Controller
             'strukturKomandos',
             'poskoKomandos',
             'titikEvakuasis',
+                'ews',
             'totalKapasitasEvakuasi',
             'jumlahShelterAktif',
             'jaringanKomunikasis',
-            'operasiTanggapDarurats',
+            'OperasiTanggapDaruratFase',
             'petaRawans',
             'albumPetas',
             'dokumens',
             'semuaAncaman',
-            'ancaman_id'
+            'ancaman_id',
+            'ewsAktif',
+'ewsTidakAktif',
         ));
     }
 }

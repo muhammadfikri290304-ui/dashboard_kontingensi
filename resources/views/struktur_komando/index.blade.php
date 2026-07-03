@@ -11,122 +11,87 @@
 <div class="card">
 
     <div class="card-header">
-
-        <a href="{{ route('struktur-komando.create') }}"
-            class="btn btn-primary">
-
+        <a href="{{ route('struktur-komando.create') }}" class="btn btn-primary">
             <i class="fas fa-plus"></i> Tambah Data
-
         </a>
-
     </div>
 
     <div class="card-body">
 
-        <table id="tableStrukturKomando"
-            class="table table-bordered table-striped">
+        <table id="tableStrukturKomando" class="table table-bordered table-striped">
 
             <thead>
-
                 <tr>
-
                     <th width="5%">No</th>
                     <th>Ancaman</th>
                     <th>Nama Bidang</th>
-                    <th>Pimpinan</th>
-                    <th>Tugas</th>
+                    <th>Jumlah Tugas</th>
                     <th width="15%">Aksi</th>
-
                 </tr>
-
             </thead>
 
             <tbody>
-
                 @foreach($data as $item)
+                <tr>
 
-                    <tr>
+                    <td>{{ $loop->iteration }}</td>
 
-                        <td>{{ $loop->iteration }}</td>
+                    <td>{{ $item->ancaman->nama_ancaman ?? '-' }}</td>
 
-                        <td>
-                            {{ $item->ancaman->nama_ancaman ?? '-' }}
-                        </td>
+                    <td>{{ $item->nama_bidang }}</td>
 
-                        <td>{{ $item->nama_bidang }}</td>
+                    <td>
+                        <span class="badge badge-info">
+                            {{ $item->tugasFungsi->count() }} Tugas
+                        </span>
+                    </td>
 
-                        <td>{{ $item->pimpinan }}</td>
+                    <td>
+                        <a href="{{ route('struktur-komando.edit', $item->id) }}"
+                           class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i>
+                        </a>
 
-                        <td>{{ $item->tugas }}</td>
+                        <form action="{{ route('struktur-komando.destroy', $item->id) }}"
+                              method="POST"
+                              class="d-inline formDelete">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
 
-                        <td>
-
-                            <a href="{{ route('struktur-komando.edit', $item->id) }}"
-                                class="btn btn-warning btn-sm">
-
-                                <i class="fas fa-edit"></i>
-
-                            </a>
-
-                            <form action="{{ route('struktur-komando.destroy', $item->id) }}"
-                                method="POST"
-                                class="d-inline formDelete">
-
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit"
-                                    class="btn btn-danger btn-sm">
-
-                                    <i class="fas fa-trash"></i>
-
-                                </button>
-
-                            </form>
-
-                        </td>
-
-                    </tr>
-
+                </tr>
                 @endforeach
-
             </tbody>
 
         </table>
 
     </div>
-
 </div>
 
 @stop
 
 @section('css')
-
 <link rel="stylesheet"
     href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap4.min.css">
-
 @stop
 
 @section('js')
-
 <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-
 <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap4.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-
-    $(document).ready(function(){
+    $(document).ready(function () {
 
         $('#tableStrukturKomando').DataTable();
 
-        $('.formDelete').submit(function(e){
-
+        $('.formDelete').submit(function(e) {
             e.preventDefault();
-
             let form = this;
-
             Swal.fire({
                 title: 'Yakin?',
                 text: 'Data struktur komando akan dihapus!',
@@ -137,23 +102,15 @@
                 confirmButtonText: 'Ya, Hapus',
                 cancelButtonText: 'Batal'
             }).then((result) => {
-
-                if(result.isConfirmed){
-                    form.submit();
-                }
-
+                if (result.isConfirmed) form.submit();
             });
-
         });
 
     });
-
 </script>
 
 @if(session('success'))
-
 <script>
-
     Swal.fire({
         icon: 'success',
         title: 'Berhasil',
@@ -161,9 +118,7 @@
         timer: 2500,
         showConfirmButton: false
     });
-
 </script>
-
 @endif
 
 @stop

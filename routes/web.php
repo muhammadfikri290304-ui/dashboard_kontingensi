@@ -24,6 +24,14 @@ use App\Http\Controllers\PoskoKomandoController;
 use App\Http\Controllers\OperasiTanggapDaruratController;
 use App\Http\Controllers\JaringanKomunikasiController;
 use App\Http\Controllers\GunungMarapiController;
+use App\Http\Controllers\EwsController;
+use App\Http\Controllers\PetaController;
+
+use App\Http\Controllers\AdminDashboardController;
+
+Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('admin.dashboard');
 
 // Dashboard
 Route::get('/dashboard-tsunami', [DashboardController::class, 'index'])->name('dashboard.tsunami');
@@ -49,6 +57,8 @@ Route::resource('logistik', LogistikController::class);
 Route::resource('jaringan_komunikasi', JaringanKomunikasiController::class);
 Route::get('/peta-rawan/{id}/show', [PetaRawanController::class, 'show'])
     ->name('peta-rawan.show');
+    Route::resource('album-peta', AlbumPetaController::class);
+    Route::resource('ews', EwsController::class);
 
 // Routes dengan parameter ancaman_id
 Route::prefix('ancaman/{ancaman_id}')->group(function () {
@@ -61,8 +71,8 @@ Route::prefix('ancaman/{ancaman_id}')->group(function () {
     Route::get('titik-evakuasi/{id}/edit', [TitikEvakuasiController::class, 'edit'])->name('titik-evakuasi.edit');
     Route::put('titik-evakuasi/{id}', [TitikEvakuasiController::class, 'update'])->name('titik-evakuasi.update');
     Route::delete('titik-evakuasi/{id}', [TitikEvakuasiController::class, 'destroy'])->name('titik-evakuasi.destroy');
-    Route::get('/titik-evakuasi/{ancaman_id}', [TitikEvakuasiController::class, 'show'])
-        ->name('titik-evakuasi.show');
+    Route::get('titik-evakuasi/{id}', [TitikEvakuasiController::class, 'show'])
+    ->name('titik-evakuasi.show');
 
     // Dokumen
     Route::get('dokumen', [DokumenController::class, 'index'])->name('dokumen.index');
@@ -75,29 +85,7 @@ Route::prefix('ancaman/{ancaman_id}')->group(function () {
 });
 
 
-Route::prefix('album-peta/{ancaman_id}')->group(function () {
 
-    Route::get('/', [AlbumPetaController::class, 'index'])
-        ->name('album-peta.index');
-
-    Route::get('/create', [AlbumPetaController::class, 'create'])
-        ->name('album-peta.create');
-
-    Route::post('/store', [AlbumPetaController::class, 'store'])
-        ->name('album-peta.store');
-
-    Route::get('/show/{id}', [AlbumPetaController::class, 'show'])
-        ->name('album-peta.show');
-
-    Route::get('/edit/{id}', [AlbumPetaController::class, 'edit'])
-        ->name('album-peta.edit');
-
-    Route::put('/update/{id}', [AlbumPetaController::class, 'update'])
-        ->name('album-peta.update');
-
-    Route::delete('/destroy/{id}', [AlbumPetaController::class, 'destroy'])
-        ->name('album-peta.destroy');
-});
 
 Route::get('/struktur-komando/{ancaman_id}', [StrukturKomandoController::class, 'show'])
     ->name('struktur-komando.show');
@@ -105,3 +93,36 @@ Route::get('/operasi/{ancaman_id}', [OperasiTanggapDaruratController::class, 'sh
     ->name('operasi.show');
 Route::get('/jaringan-komunikasi/{ancaman_id}', [JaringanKomunikasiController::class, 'show'])
     ->name('jaringan_komunikasi.show');
+
+
+Route::get('/peta/{ancaman_id}', [PetaController::class, 'index'])->name('peta.index');
+Route::get('asumsi-dampak/{ancaman_id}', [AsumsiDampakController::class, 'show'])
+    ->name('asumsi-dampak.show');
+
+    Route::get('/operasi/{id}/detail', [OperasiTanggapDaruratController::class, 'showSingle'])
+     ->name('operasi.show.single');
+
+    Route::resource('album-peta', AlbumPetaController::class);
+
+    Route::get('/logistik/{ancaman_id}', [LogistikController::class, 'show'])->name('logistik.show');
+
+    use App\Http\Controllers\AuthController;
+
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+
+// login
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+
+// logout
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// dashboard (proteksi login)
+Route::get('/dashboard', function () {
+    return "Selamat datang di Dashboard";
+})->middleware('auth');
+
+use App\Http\Controllers\UserController;
+
+Route::post('/users', [UserController::class, 'store']);

@@ -9,7 +9,8 @@ class AsumsiDampak extends Model
     protected $fillable = [
         'ancaman_id',
         'kategori',
-        'deskripsi'
+        'deskripsi',
+        'file'
     ];
 
     public function ancaman()
